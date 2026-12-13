@@ -205,6 +205,14 @@ function playFile(src, btn){
   a.onended = () => btn && btn.classList.remove('on');
   a.play().catch(() => toast('Không phát được âm thanh.'));
 }
+function playTts(src, btn, text, rate){
+  if (curAudio) { curAudio.pause(); document.querySelectorAll('.play.on').forEach(x => x.classList.remove('on')); }
+  const a = new Audio(src); curAudio = a;
+  btn && btn.classList.add('on');
+  a.onended = () => btn && btn.classList.remove('on');
+  a.onerror = () => { btn && btn.classList.remove('on'); speak(text, rate); };
+  a.play().catch(() => {});
+}
 function toast(msg){ const el = $('#saveState'); if (el) el.textContent = msg; }
 
 /* ---------- Bảng viết tay (Wacom / chuột / cảm ứng) ---------- */
@@ -369,7 +377,7 @@ function renderDay(){
       const key = `${day.id}-${part.id}`;
       html += `<div class="plan">${part.plan.map(x => `<div><b>${esc(x[0])}</b><span class="ko">${esc(x[1])}</span></div>`).join('')}</div>
         <div class="item" data-item="${key}" style="border:0;padding:0"><div class="pad" data-pad="${key}" data-h="620" data-rows="6"></div>${padTools(key)}
-        ${(isTeacher() || submitted(day.id)) ? `<div class="row" style="margin-top:8px"><button class="play" aria-label="Nghe bài mẫu" data-saytext="${esc(part.say)}">${PLAY}</button><span class="cnt">Nghe bài mẫu</span></div>` : ''}
+        ${(isTeacher() || submitted(day.id)) ? `<div class="row" style="margin-top:8px"><button class="play" aria-label="Nghe bài mẫu" data-part="${part.id}" data-saytext="${esc(part.say)}">${PLAY}</button><span class="cnt">Nghe bài mẫu</span></div>` : ''}
         <div data-ans>${ansBox(part.ans)}</div><div data-tb>${teacherBox(key)}</div></div>`;
     }
     html += '</section>';
@@ -484,12 +492,12 @@ document.addEventListener('click', e => {
   if (b.dataset.say) {
     const [pid, i, slow] = b.dataset.say.split('|'); const day = DAYS.find(d => d.id === dayId);
     const it = day.parts.find(p => p.id === pid).items[+i];
-    speak(it.say, slow ? 0.6 : 0.9);
+    playTts(`audio/tts/${day.id}-${pid}-${i}${slow ? '-slow' : ''}.mp3`, b, it.say, slow ? 0.6 : 0.9);
     const key = `${day.id}-${pid}-${i}`;
     if (!isTeacher()) { const w = get('work:' + key) || {}; put('work:' + key, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(key); }
     return;
   }
-  if (b.dataset.saytext) { speak(b.dataset.saytext, 0.85); return; }
+  if (b.dataset.saytext) { playTts(`audio/tts/${dayId}-${b.dataset.part}.mp3`, b, b.dataset.saytext, 0.85); return; }
   if (b.dataset.file) {
     playFile(b.dataset.file, b);
     const k = b.dataset.count; if (k && !isTeacher()) { const w = get('work:' + k) || {}; put('work:' + k, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(k); }
