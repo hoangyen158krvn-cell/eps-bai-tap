@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập tiếng Hàn EPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F4F5F8;--card:#fff;--ink:#1B2333;--mute:#5B6475;--line:#E3E6EC;--line2:#CDD2DB;--blue:#2B5BD7;--blue2:#1D3F9A;--blue-bg:#EEF2FD;--red:#C2412D;--tred:#C0322A;--ok:#1F7A4D;--ok-bg:#EAF6EF;--warn:#B4540A;--warn-bg:#FDF1E7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.ko{font-family:"Noto Sans KR",Inter,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 20px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand b{display:block;font-size:17px}.brand small{color:var(--mute);font-size:13px}
+.seg{display:flex;background:#EEF0F4;border-radius:10px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:8px;padding:9px 14px;background:transparent;font-size:14px;color:var(--mute);min-height:40px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg.mode button[aria-pressed=true].t{color:var(--tred)}
+.wrap{display:flex;flex-wrap:wrap;gap:24px;padding:20px;max-width:1240px;margin:0 auto}
+aside{flex:1 1 220px;max-width:280px;display:flex;flex-direction:column;gap:10px}
+main{flex:999 1 560px;display:flex;flex-direction:column;gap:18px;max-width:900px}
+.cap{font-size:12px;font-weight:600;color:var(--mute);padding:6px 4px 0}
+.day{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.day[aria-current=true]{border:2px solid var(--blue)}
+.day .d{font-size:12px;color:var(--blue);font-weight:600}.day .t{font-size:14px;font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px}.bar i{display:block;height:6px;background:var(--blue);border-radius:3px}
+.soon{border:2px dashed var(--line2);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13px}
+.status{font-size:12px;color:var(--mute);padding:4px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px}
+h2{font-size:20px;margin:0}
+.note{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.kick{font-size:13px;color:var(--blue);font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.steps span{background:var(--bg);border-radius:10px;padding:8px 12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){header{position:static}.g2{grid-template-columns:minmax(0,1fr)}section.card{padding:18px 14px}.wrap{padding:12px}}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.n{font-size:13px;font-weight:700;color:var(--red);min-width:20px}
+.play{width:44px;height:44px;border-radius:22px;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.play.on{background:var(--blue2)}
+.btn{min-height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:13px;padding:0 12px}
+.btn.sel{border:2px solid var(--ink);font-weight:600}
+.btn.red.sel{border-color:var(--tred);color:var(--tred)}
+.btn.primary{background:var(--ink);color:#fff;border:0;font-size:15px;font-weight:600;padding:0 22px;min-height:50px}
+.btn.tprimary{background:var(--tred);color:#fff;border:0}
+.cnt{font-size:12px;color:var(--mute)}
+.pad{position:relative;margin-top:8px;border:1px solid var(--line2);border-radius:10px;background:#fff;touch-action:none;overflow:hidden}
+.pad canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.sp{flex:1}
+.saved{font-size:12px;color:var(--ok);font-weight:600}
+.ans{margin-top:8px;background:var(--ok-bg);border-radius:8px;padding:8px 12px;font-size:15px;white-space:pre-line}
+.ans b{font-size:12px;color:var(--ok);display:block;font-family:Inter}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:var(--blue-bg);color:var(--blue2);border-radius:8px;padding:5px 11px;font-size:15px}.chip small{color:var(--mute);font-size:12px;margin-left:4px}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.q.ok{background:var(--ok-bg);border-color:transparent}.q.bad{background:var(--warn-bg);border-color:transparent}
+.q .s{font-size:18px;flex:1 1 220px}
+.blank{display:inline-block;min-width:60px;text-align:center;border-bottom:2px solid #8A92A3;font-weight:700;padding:0 4px}
+.q.ok .blank{color:var(--ok);border-color:var(--ok)}.q.bad .blank{color:var(--warn);border-color:var(--warn)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:40px;min-width:48px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:15px;padding:0 10px}
+.res{font-size:13px;font-weight:600}.q.ok .res{color:var(--ok)}.q.bad .res{color:var(--warn)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.plan div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.plan b{display:block;font-size:16px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:14px}
+.rule div{background:var(--blue-bg);border-radius:12px;padding:12px 14px;font-size:14px}.rule b{font-size:20px;color:var(--blue2)}
+.mark{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.mark textarea{width:100%;min-height:52px;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font:15px Inter,"Noto Sans KR",sans-serif}
+.verdict{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px}
+.v-ok{background:var(--ok-bg);color:var(--ok)}.v-half{background:var(--warn-bg);color:var(--warn)}.v-bad{background:#FBE9E7;color:var(--tred)}
+.tnote{font-size:14px;color:var(--tred);white-space:pre-line}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 30px}
+.line{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sp-name{font-size:13px;font-weight:600;color:var(--mute);min-width:44px}
+.hidetxt{color:var(--mute);font-size:14px;font-style:italic}
+.kotxt{font-size:18px;white-space:pre-line}
+.vi{font-size:14px;color:var(--mute)}
+.mic{border-color:var(--blue);color:var(--blue2)}
+.mic.on{background:#FBE9E7;border-color:var(--tred);color:var(--tred)}
+.heard{font-size:15px;margin-top:6px}.heard .sc{font-weight:700}
+.dlg{position:fixed;inset:0;background:rgba(20,25,35,.45);display:none;place-items:center;z-index:50;padding:16px}
+.dlg.open{display:grid}
+.dlg>div{background:#fff;border-radius:16px;padding:22px;max-width:360px;width:100%}
+.dlg input{width:100%;font-size:20px;padding:10px;border:1px solid var(--line2);border-radius:10px;margin:10px 0;letter-spacing:.2em;text-align:center}
+.review li{margin-bottom:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script src="content.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true">한</div><div><b>Bài tập tiếng Hàn EPS</b><small>Một link cố định · mỗi buổi học thêm một ngày mới</small></div></div>
+  <div class="seg" role="group" aria-label="Trang">
+    <button id="tabHw" aria-pressed="true">Bài tập về nhà</button>
+    <button id="tabLi" aria-pressed="false">Luyện nghe giáo trình</button>
+  </div>
+  <div class="seg mode" role="group" aria-label="Chế độ">
+    <button id="modeS" aria-pressed="true">Em làm bài</button>
+    <button id="modeT" class="t" aria-pressed="false">Chị chữa bài</button>
+  </div>
+</header>
+<div class="wrap">
+  <aside id="side"></aside>
+  <main id="main"><section class="card">Đang tải bài…</section></main>
+</div>
+<div class="dlg" id="pinDlg" role="dialog" aria-modal="true" aria-labelledby="pinT">
+  <div><h2 id="pinT">Chế độ chữa bài</h2><p class="note">Nhập mã PIN của chị.</p>
+  <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="Mã PIN">
+  <p id="pinErr" class="note" style="color:var(--tred)" hidden>Sai mã, thử lại.</p>
+  <div class="row"><button class="btn" id="pinNo">Huỷ</button><button class="btn tprimary" id="pinOk">Vào chữa bài</button></div></div>
+</div>
+<script>
+{
+const CFG = window.EPS_CONFIG || {};
+const DAYS = window.DAYS || [], LESSONS = window.LESSONS || [];
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+
+/* ---------- Lưu trữ: Supabase nếu có, không thì trên máy ---------- */
+const S = { data: {}, remote: !!(CFG.supabaseUrl && CFG.supabaseKey), ok: true, last: null };
+const LS = 'eps-data-v1';
+try { S.data = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { S.data = {}; }
+function keepLocal(){ try { localStorage.setItem(LS, JSON.stringify(S.data)); } catch (e) {} }
+const H = () => ({ apikey: CFG.supabaseKey, 'Content-Type': 'application/json' });
+async function pull(){
+  if (!S.remote) return;
+  try {
+    const r = await fetch(CFG.supabaseUrl.replace(/\/$/,'') + '/rest/v1/entries?select=key,data,updated_at&limit=5000', { headers: H() });
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    let changed = [];
+    for (const row of rows) {
+      const cur = S.data[row.key];
+      if (busyKeys.has(row.key)) continue;
+      if (!cur || JSON.stringify(cur) !== JSON.stringify(row.data)) { S.data[row.key] = row.data; changed.push(row.key); }
+    }
+    S.ok = true; S.last = new Date(); keepLocal();
+    if (changed.length) onRemote(changed);
+  } catch (e) { S.ok = false; }
+  showStatus();
+}
+const pending = {}, busyKeys = new Set();
+function put(key, val){
+  S.data[key] = val; keepLocal();
+  if (!S.remote) { showStatus(); return; }
+  busyKeys.add(key);
+  clearTimeout(pending[key]);
+  pending[key] = setTimeout(async () => {
+    try {
+      const r = await fetch(CFG.supabaseUrl.replace(/\/$/,'') + '/rest/v1/entries?on_conflict=key', {
+        method: 'POST', headers: { ...H(), Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key, data: S.data[key], updated_at: new Date().toISOString() })
+      });
+      if (!r.ok) throw new Error(r.status);
+      S.ok = true; S.last = new Date();
+    } catch (e) { S.ok = false; }
+    busyKeys.delete(key);
+    showStatus();
+  }, 900);
+}
+const get = k => S.data[k];
+function showStatus(){
+  const el = $('#saveState'); if (!el) return;
+  if (!S.remote) el.textContent = 'Đang lưu trên máy này (chưa nối nơi lưu chung).';
+  else if (!S.ok) el.textContent = 'Chưa lưu lên được. Kiểm tra mạng, trang sẽ thử lại.';
+  else el.textContent = 'Đã lưu' + (S.last ? ' lúc ' + S.last.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}) : '') + '. Chị xem được bài trên máy của chị.';
+}
+
+/* ---------- Đọc tiếng Hàn ---------- */
+let koVoice = null;
+function pickVoice(){ const vs = speechSynthesis.getVoices(); koVoice = vs.find(v => /ko/i.test(v.lang) && /google/i.test(v.name)) || vs.find(v => /^ko/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate=0.9){
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) { toast('Trình duyệt này không có giọng đọc.'); return res(); }
+    speechSynthesis.cancel();
+    const parts = Array.isArray(text) ? text : [text];
+    let i = 0;
+    const next = () => {
+      if (i >= parts.length) return res();
+      const u = new SpeechSynthesisUtterance(parts[i++]);
+      u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = rate;
+      u.onend = () => setTimeout(next, 450); u.onerror = () => res();
+      speechSynthesis.speak(u);
+    };
+    next();
+  });
+}
+let curAudio = null;
+function playFile(src, btn){
+  if (curAudio) { curAudio.pause(); document.querySelectorAll('.play.on').forEach(b => b.classList.remove('on')); }
+  const a = new Audio(src); curAudio = a;
+  btn && btn.classList.add('on');
+  a.onended = () => btn && btn.classList.remove('on');
+  a.play().catch(() => toast('Không phát được âm thanh.'));
+}
+function toast(msg){ const el = $('#saveState'); if (el) el.textContent = msg; }
+
+/* ---------- Bảng viết tay (Wacom / chuột / cảm ứng) ---------- */
+const W = 1000;
+const pads = {};
+function Pad(el, key, h, rows){
+  const cv = document.createElement('canvas'); el.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  const p = { key, h, tool: 'pen', cur: null };
+  const lines = () => { const n = rows || 1, g = h / n, a = []; for (let i = 1; i <= n; i++) a.push(Math.round(i * g - g * 0.22)); return a; };
+  function size(){ const r = el.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1; cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.width * h / W * dpr); cv.style.height = (r.width * h / W) + 'px'; draw(); }
+  function layer(name){ const k = (name === 't' ? 'mark:' : 'work:') + key; return ((get(k) || {}).ink) || []; }
+  function draw(){
+    const s = cv.width / W; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(s,0,0,s,0,0);
+    ctx.strokeStyle = '#E6E9EF'; ctx.lineWidth = 1.5 / s * (window.devicePixelRatio||1);
+    for (const y of lines()) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (const [lay, col] of [['s', '#1B2333'], ['t', '#D0342C']]) for (const st of layer(lay)) stroke(st, col);
+    if (p.cur) stroke(p.cur, mode === 'T' ? '#D0342C' : '#1B2333');
+  }
+  function stroke(st, col){
+    const a = st.p; if (!a || a.length < 2) return;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (a.length === 2 || a.length === 3) { ctx.beginPath(); ctx.arc(a[0], a[1], (st.w||3)/2, 0, 7); ctx.fill(); return; }
+    for (let i = 3; i < a.length; i += 3) {
+      ctx.lineWidth = Math.max(1.5, (st.w || 3) * (0.5 + (a[i+2] ?? 50) / 100));
+      ctx.beginPath(); ctx.moveTo(a[i-3], a[i-2]); ctx.lineTo(a[i], a[i+1]); ctx.stroke();
+    }
+  }
+  const pt = e => { const r = cv.getBoundingClientRect(); const s = W / r.width; const pr = e.pointerType === 'pen' ? Math.round((e.pressure || .5) * 100) : 50; return [Math.round((e.clientX - r.left) * s), Math.round((e.clientY - r.top) * s), pr]; };
+  const myLayer = () => mode === 'T' ? 't' : 's';
+  const myKey = () => (mode === 'T' ? 'mark:' : 'work:') + key;
+  function commit(ink){ const k = myKey(); const v = { ...(get(k) || {}), ink, at: Date.now() }; put(k, v); refreshItem(key); }
+  function erase(x, y){
+    const ink = layer(myLayer()); const keep = ink.filter(st => { for (let i = 0; i < st.p.length; i += 3) if (Math.hypot(st.p[i]-x, st.p[i+1]-y) < 18) return false; return true; });
+    if (keep.length !== ink.length) { commit(keep); draw(); }
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0 && e.pointerType === 'mouse') return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    const [x, y, pr] = pt(e);
+    if (p.tool === 'eraser' || e.button === 5) { p.erasing = true; erase(x, y); return; }
+    p.cur = { w: mode === 'T' ? 3 : 3.5, p: [x, y, pr] };
+  });
+  cv.addEventListener('pointermove', e => {
+    if (p.erasing) { const [x, y] = pt(e); erase(x, y); return; }
+    if (!p.cur) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of evs) { const [x, y, pr] = pt(ev); const a = p.cur.p; if (Math.hypot(a[a.length-3]-x, a[a.length-2]-y) >= 2) a.push(x, y, pr); }
+    draw();
+  });
+  const up = () => {
+    if (p.erasing) { p.erasing = false; return; }
+    if (!p.cur) return;
+    const st = p.cur; p.cur = null;
+    commit([...layer(myLayer()), st]); draw();
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  p.undo = () => { const ink = layer(myLayer()); if (ink.length) { commit(ink.slice(0, -1)); draw(); } };
+  p.clear = () => { commit([]); draw(); };
+  p.draw = draw; p.size = size;
+  new ResizeObserver(size).observe(el);
+  pads[key] = p;
+  return p;
+}
+function padTools(key){
+  return `<div class="tools" data-tools="${key}">
+    <button class="btn sel" data-act="pen">Bút</button><button class="btn" data-act="eraser">Tẩy</button>
+    <button class="btn" data-act="undo">Hoàn tác</button><button class="btn" data-act="clear">Xoá hết</button>
+    <span class="sp"></span><span class="cnt" data-who></span></div>`;
+}
+
+/* ---------- Trạng thái trang ---------- */
+let mode = 'S', tab = 'hw', dayId = DAYS.length ? DAYS[DAYS.length-1].id : null;
+const isTeacher = () => mode === 'T';
+function submitted(d){ return !!get('submit:' + d); }
+
+/* ---------- Thanh bên ---------- */
+function progress(day){
+  let total = 0, done = 0;
+  for (const p of day.parts) {
+    if (p.type === 'compose') { total++; if (((get('work:' + day.id + '-' + p.id) || {}).ink || []).length) done++; continue; }
+    p.items.forEach((it, i) => { total++; const w = get('work:' + day.id + '-' + p.id + '-' + i) || {}; if ((w.ink && w.ink.length) || w.choice) done++; });
+  }
+  return [done, total];
+}
+function renderSide(){
+  const side = $('#side');
+  if (tab === 'hw') {
+    side.innerHTML = '<div class="cap">Các ngày học</div>' + DAYS.slice().reverse().map(d => {
+      const [a, b] = progress(d); const pc = b ? Math.round(a / b * 100) : 0;
+      return `<button class="day" data-day="${d.id}" aria-current="${d.id === dayId}"><div class="d">${esc(d.label)} · ${esc(d.date)}</div><div class="t">${esc(d.title)}</div><div class="cnt">Đã làm ${a}/${b} câu${submitted(d.id) ? ' · đã nộp' : ''}</div><div class="bar"><i style="width:${pc}%"></i></div></button>`;
+    }).join('') + '<div class="soon">Ngày tiếp theo: chị sẽ thêm sau buổi học tới.</div><p class="status" id="saveState"></p>';
+  } else {
+    side.innerHTML = '<div class="cap">Các bài nghe</div>' + LESSONS.map(l => `<div class="day"><div class="t ko">${esc(l.name)}</div>${l.tracks.map(t => `<a href="#${t.id}" class="cnt" style="display:block;color:var(--blue2);padding:4px 0">${esc(t.name)}</a>`).join('')}</div>`).join('') + '<p class="status" id="saveState"></p>';
+  }
+  showStatus();
+}
+
+/* ---------- Bài tập về nhà ---------- */
+function teacherBox(key, auto){
+  const m = get('mark:' + key) || {};
+  if (!isTeacher()) {
+    if (!m.v && !m.note) return '';
+    const lab = {ok:'Đúng', half:'Đúng một nửa', bad:'Sai'}[m.v] || '';
+    return `<div class="mark">${lab ? `<span class="verdict v-${m.v}">Chị chấm: ${lab}</span>` : ''}${m.note ? `<div class="tnote">${esc(m.note)}</div>` : ''}</div>`;
+  }
+  return `<div class="mark" data-mark="${key}">
+    <div class="row">${auto ? '' : ['ok','half','bad'].map(v => `<button class="btn red ${m.v === v ? 'sel' : ''}" data-v="${v}">${{ok:'Đúng',half:'Một nửa',bad:'Sai'}[v]}</button>`).join('')}
+    <label class="cnt row" style="gap:6px"><input type="checkbox" data-rv ${m.rv ? 'checked' : ''} style="width:18px;height:18px"> Đưa vào ôn lại</label></div>
+    <textarea data-note placeholder="Ghi chú cho em…">${esc(m.note || '')}</textarea></div>`;
+}
+function ansBox(text){ return (isTeacher() || submitted(dayId)) ? `<div class="ans ko"><b>Đáp án</b>${esc(text)}</div>` : ''; }
+
+function inkItem(day, part, it, i){
+  const key = `${day.id}-${part.id}-${i}`;
+  const h = part.tall ? 330 : (part.cols === 2 ? 420 : 190), rows = part.tall ? 2 : 1;
+  return `<div class="item" data-item="${key}">
+    <div class="row"><span class="n">${i+1}</span>
+      <button class="play" aria-label="Nghe câu ${i+1}" data-say="${part.id}|${i}">${PLAY}</button>
+      <button class="btn" data-say="${part.id}|${i}|slow">Chậm</button>
+      <span class="cnt" data-heard>${heardTxt(key)}</span>
+    </div>
+    <div class="pad" data-pad="${key}" data-h="${h}" data-rows="${rows}"></div>
+    ${padTools(key)}
+    <div data-ans>${ansBox(it.ans)}</div>
+    <div data-tb>${teacherBox(key)}</div>
+  </div>`;
+}
+function heardTxt(key){ const n = (get('work:' + key) || {}).plays || 0; return n ? `Đã nghe ${n} lần` : ''; }
+
+function choiceItem(day, part, it, i){
+  const key = `${day.id}-${part.id}-${i}`;
+  const w = get('work:' + key) || {};
+  const st = w.choice ? (w.choice === it.ans ? 'ok' : 'bad') : '';
+  return `<div class="item" style="padding:0;border:0" data-item="${key}"><div class="q ${st}">
+    <span class="n">${i+1}</span>
+    ${it.say ? `<button class="play" aria-label="Nghe câu ${i+1}" data-say="${part.id}|${i}">${PLAY}</button>` : ''}
+    <span class="s ko">${esc(it.pre)}<span class="blank">${esc(w.choice || '')}</span>${esc(it.post)}</span>
+    <span class="opts">${part.opts.map(o => `<button class="opt ko" data-choose="${key}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</span>
+    <span class="res">${st === 'ok' ? 'Đúng' : st === 'bad' ? 'Chọn lại' : ''}</span>
+  </div><div data-tb>${teacherBox(key, true)}</div></div>`;
+}
+
+function renderDay(){
+  const day = DAYS.find(d => d.id === dayId); const main = $('#main');
+  if (!day) { main.innerHTML = '<section class="card">Chưa có bài.</section>'; return; }
+  let html = `<section class="card"><div class="kick">${esc(day.label)} · ${esc(day.date)} · ${esc(day.book)}</div>
+    <h1 class="ko">${esc(day.title)}</h1><p class="note">Mục tiêu: ${esc(day.goal)}</p>
+    <div class="steps"><span>1. Bấm nghe trước, chưa nhìn chữ</span><span>2. Viết bằng bút Wacom vào ô</span><span>3. Bài tự lưu, làm xong bấm Nộp bài</span></div>
+    ${isTeacher() ? reviewList(day) : ''}</section>`;
+  for (const part of day.parts) {
+    html += `<section class="card" id="${day.id}-${part.id}"><h2>${esc(part.title)}</h2>${part.note ? `<p class="note">${esc(part.note)}</p>` : '<div style="height:10px"></div>'}`;
+    if (part.rule) html += `<div class="rule">${part.rule.map(r => `<div><b class="ko">${esc(r[0])}</b><div>${esc(r[1])}</div><div class="ko" style="color:var(--mute);margin-top:4px">${esc(r[2])}</div></div>`).join('')}</div>`;
+    if (part.type === 'inkList') html += `<div class="grid ${part.cols === 2 ? 'g2' : ''}">${part.items.map((it, i) => inkItem(day, part, it, i)).join('')}</div>`;
+    if (part.type === 'choice') {
+      if (part.bank) html += `<div class="chips">${part.bank.map(b => `<span class="chip ko">${esc(b[0])}<small>${esc(b[1])}</small></span>`).join('')}</div>`;
+      html += `<div class="grid">${part.items.map((it, i) => choiceItem(day, part, it, i)).join('')}</div>`;
+      if (part.items.length > 7) html += `<p class="cnt" style="margin-top:10px" data-score="${part.id}"></p>`;
+    }
+    if (part.type === 'compose') {
+      const key = `${day.id}-${part.id}`;
+      html += `<div class="plan">${part.plan.map(x => `<div><b>${esc(x[0])}</b><span class="ko">${esc(x[1])}</span></div>`).join('')}</div>
+        <div class="item" data-item="${key}" style="border:0;padding:0"><div class="pad" data-pad="${key}" data-h="620" data-rows="6"></div>${padTools(key)}
+        ${(isTeacher() || submitted(day.id)) ? `<div class="row" style="margin-top:8px"><button class="play" aria-label="Nghe bài mẫu" data-saytext="${esc(part.say)}">${PLAY}</button><span class="cnt">Nghe bài mẫu</span></div>` : ''}
+        <div data-ans>${ansBox(part.ans)}</div><div data-tb>${teacherBox(key)}</div></div>`;
+    }
+    html += '</section>';
+  }
+  html += `<div class="foot"><span class="cnt">${submitted(day.id) ? 'Em đã nộp bài. Đáp án đã mở.' : 'Đáp án sẽ mở sau khi bấm Nộp bài.'}</span>
+    ${isTeacher() ? `<button class="btn" data-reopen="${day.id}">Đóng đáp án lại (cho em làm lại)</button>` : `<button class="btn primary" data-submit="${day.id}" ${submitted(day.id) ? 'disabled' : ''}>${submitted(day.id) ? 'Đã nộp' : 'Nộp bài ' + esc(day.label)}</button>`}</div>`;
+  main.innerHTML = html;
+  mountPads(main);
+  updateScores(day);
+}
+function reviewList(day){
+  const rows = [];
+  for (const k in S.data) if (k.startsWith('mark:' + day.id + '-') && S.data[k].rv) rows.push([k.slice(5), S.data[k]]);
+  if (!rows.length) return '<p class="note" style="margin-top:12px">Danh sách ôn lại: chưa có câu nào. Tick "Đưa vào ôn lại" ở câu em sai để gom về đây.</p>';
+  return `<div style="margin-top:14px"><b>Ôn lại ở buổi sau (${rows.length})</b><ul class="review">${rows.map(([k, m]) => `<li><a href="#${k.split('-').slice(0,2).join('-')}">${esc(labelOf(k))}</a>${m.note ? ': ' + esc(m.note) : ''}</li>`).join('')}</ul></div>`;
+}
+function labelOf(k){ const [d, p, i] = k.split('-'); const day = DAYS.find(x => x.id === d); const part = day && day.parts.find(x => x.id === p); return (part ? part.title.split('·')[0].trim() : p) + (i !== undefined ? ', câu ' + (+i + 1) : ''); }
+function updateScores(day){
+  for (const part of day.parts) if (part.type === 'choice') {
+    const el = document.querySelector(`[data-score="${part.id}"]`); if (!el) continue;
+    let ok = 0, n = 0; part.items.forEach((it, i) => { const w = get(`work:${day.id}-${part.id}-${i}`) || {}; if (w.choice) { n++; if (w.choice === it.ans) ok++; } });
+    el.textContent = n ? `Đúng ${ok}/${part.items.length} câu` : '';
+  }
+}
+
+/* ---------- Luyện nghe ---------- */
+const hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+function renderListen(){
+  const main = $('#main');
+  let html = `<section class="card"><div class="kick">Luyện nghe theo giáo trình</div><h1>Nghe, chép, nói theo</h1>
+    <p class="note">Mỗi câu làm 3 bước: (1) bấm nghe, nghe nhiều lần; (2) chép chính tả bằng bút vào ô; (3) bấm “Nói theo” và đọc lại câu, trang ghi lại em nói được những chữ nào. Chữ của câu bị che, chỉ mở khi cần.</p>
+    ${hasMic ? '' : '<p class="note" style="color:var(--warn)">Trình duyệt này không có nhận giọng nói. Hãy mở bằng Chrome, Edge hoặc Safari để dùng nút “Nói theo”. Vẫn nghe và chép được bình thường.</p>'}</section>`;
+  for (const l of LESSONS) for (const t of l.tracks) {
+    html += `<section class="card" id="${t.id}"><div class="kick ko">${esc(l.name)}</div><h2>${esc(t.name)}</h2>
+      ${t.all ? `<div class="row" style="margin:10px 0 14px"><button class="play" aria-label="Nghe cả bài" data-file="${t.all}">${PLAY}</button><span class="cnt">Nghe cả bài trước</span></div>` : '<div style="height:12px"></div>'}
+      <div class="grid">${t.lines.map((ln, i) => lineItem(t, ln, i)).join('')}</div></section>`;
+  }
+  main.innerHTML = html;
+  mountPads(main);
+}
+function lineItem(t, ln, i){
+  const key = `${t.id}-${i}`; const w = get('work:L' + key) || {};
+  const open = w.open || isTeacher();
+  return `<div class="line" data-item="L${key}">
+    <div class="row"><span class="n">${i+1}</span><button class="play" aria-label="Nghe câu ${i+1}" data-file="${ln.a}" data-count="L${key}">${PLAY}</button>
+      <span class="sp-name ko">${t.test ? 'Câu ' + esc(ln.sp) : esc(ln.sp)}</span>
+      <span class="cnt" data-heard>${heardTxt('L' + key)}</span><span class="sp"></span>
+      <button class="btn" data-open="L${key}">${open ? 'Che chữ' : 'Hiện chữ'}</button></div>
+    <div style="margin-top:6px">${open ? `<div class="kotxt ko">${esc(ln.ko)}</div><div class="vi">${esc(ln.vi)}</div>` : '<span class="hidetxt">Chữ đang che. Nghe và chép trước.</span>'}</div>
+    <div class="pad" data-pad="L${key}" data-h="${t.test ? 330 : 190}" data-rows="${t.test ? 2 : 1}"></div>${padTools('L' + key)}
+    <div class="row" style="margin-top:8px">
+      ${hasMic ? `<button class="btn mic" data-mic="L${key}" data-ref="${esc(ln.ko.replace(/^[가-힣]+: /gm, ''))}">Nói theo</button>` : ''}
+      <button class="btn" data-said="L${key}">Em đã nói theo (${w.said || 0})</button>
+    </div>
+    <div class="heard ko" data-out>${w.spoken ? spokenHtml(w.spoken) : ''}</div>
+    <div data-tb>${teacherBox('L' + key)}</div>
+  </div>`;
+}
+function spokenHtml(s){ return `Em nói: “${esc(s.text)}” · <span class="sc" style="color:${s.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">khớp ${s.score}%</span>`; }
+function sim(a, b){
+  const c = s => (s || '').replace(/[^가-힣0-9]/g, '');
+  a = c(a); b = c(b); if (!a || !b) return 0;
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return Math.max(0, Math.round((1 - d[a.length][b.length] / Math.max(a.length, b.length)) * 100));
+}
+let rec = null;
+function startMic(btn){
+  const key = btn.dataset.mic, ref = btn.dataset.ref;
+  if (rec) { rec.stop(); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  rec = new R(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.maxAlternatives = 1;
+  const out = btn.closest('.line').querySelector('[data-out]');
+  let text = '';
+  btn.classList.add('on'); btn.textContent = 'Đang nghe… bấm để dừng';
+  rec.onresult = e => { text = Array.from(e.results).map(r => r[0].transcript).join(' '); out.textContent = 'Em nói: “' + text + '”'; };
+  rec.onerror = e => { out.textContent = e.error === 'not-allowed' ? 'Trình duyệt chưa cho dùng micro. Bấm biểu tượng ổ khoá trên thanh địa chỉ để cho phép.' : 'Không nghe rõ, thử lại nhé.'; };
+  rec.onend = () => {
+    btn.classList.remove('on'); btn.textContent = 'Nói theo'; rec = null;
+    if (!text) return;
+    const sp = { text, score: sim(text, ref), at: Date.now() };
+    const w = { ...(get('work:' + key) || {}), spoken: sp, said: ((get('work:' + key) || {}).said || 0) + 1 };
+    put('work:' + key, w); out.innerHTML = spokenHtml(sp);
+    const sb = btn.parentElement.querySelector('[data-said]'); if (sb) sb.textContent = `Em đã nói theo (${w.said})`;
+  };
+  try { rec.start(); } catch (e) { rec = null; }
+}
+
+/* ---------- Gắn bảng viết ---------- */
+function mountPads(root){
+  root.querySelectorAll('[data-pad]').forEach(el => { Pad(el, el.dataset.pad, +el.dataset.h, +(el.dataset.rows || 1)); });
+  root.querySelectorAll('[data-tools]').forEach(updateWho);
+}
+function updateWho(t){ const el = t.querySelector('[data-who]'); if (el) el.textContent = isTeacher() ? 'Bút đỏ của chị' : ''; }
+function refreshItem(key){
+  const el = document.querySelector(`[data-item="${CSS.escape(key)}"]`);
+  if (el && el.querySelector('[data-heard]')) el.querySelector('[data-heard]').textContent = heardTxt(key);
+}
+function onRemote(keys){
+  const active = document.activeElement;
+  if (active && (active.tagName === 'TEXTAREA')) { keys.forEach(k => { const id = k.split(':')[1]; pads[id] && pads[id].draw(); }); return; }
+  if (keys.some(k => k.startsWith('submit:') || k.startsWith('mark:'))) { render(); return; }
+  keys.forEach(k => { const id = k.split(':')[1]; if (pads[id]) pads[id].draw(); refreshItem(id); });
+  if (tab === 'hw') { const day = DAYS.find(d => d.id === dayId); day && updateScores(day); }
+}
+
+/* ---------- Sự kiện ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.day) { dayId = b.dataset.day; render(); return; }
+  if (b.dataset.say) {
+    const [pid, i, slow] = b.dataset.say.split('|'); const day = DAYS.find(d => d.id === dayId);
+    const it = day.parts.find(p => p.id === pid).items[+i];
+    speak(it.say, slow ? 0.6 : 0.9);
+    const key = `${day.id}-${pid}-${i}`;
+    if (!isTeacher()) { const w = get('work:' + key) || {}; put('work:' + key, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(key); }
+    return;
+  }
+  if (b.dataset.saytext) { speak(b.dataset.saytext, 0.85); return; }
+  if (b.dataset.file) {
+    playFile(b.dataset.file, b);
+    const k = b.dataset.count; if (k && !isTeacher()) { const w = get('work:' + k) || {}; put('work:' + k, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(k); }
+    return;
+  }
+  if (b.dataset.choose) {
+    if (isTeacher()) return;
+    const key = b.dataset.choose; put('work:' + key, { ...(get('work:' + key) || {}), choice: b.dataset.val, at: Date.now() });
+    const [d, pid, i] = key.split('-'); const day = DAYS.find(x => x.id === d); const part = day.parts.find(p => p.id === pid);
+    const box = b.closest('[data-item]'); box.outerHTML = choiceItem(day, part, part.items[+i], +i);
+    updateScores(day); renderSideSoft(); return;
+  }
+  if (b.dataset.open) { const k = b.dataset.open; const w = get('work:' + k) || {}; if (!isTeacher()) put('work:' + k, { ...w, open: !w.open }); else { S.data['work:' + k] = { ...w, open: !w.open }; } rerenderLine(k); return; }
+  if (b.dataset.said) { const k = b.dataset.said; const w = get('work:' + k) || {}; const n = (w.said || 0) + 1; put('work:' + k, { ...w, said: n }); b.textContent = `Em đã nói theo (${n})`; return; }
+  if (b.dataset.mic) { startMic(b); return; }
+  if (b.dataset.act) {
+    const t = b.closest('[data-tools]'); const p = pads[t.dataset.tools]; if (!p) return;
+    const a = b.dataset.act;
+    if (a === 'pen' || a === 'eraser') { p.tool = a; t.querySelectorAll('[data-act=pen],[data-act=eraser]').forEach(x => x.classList.toggle('sel', x === b)); }
+    if (a === 'undo') p.undo();
+    if (a === 'clear') { if (b.dataset.confirm) { p.clear(); b.textContent = 'Xoá hết'; delete b.dataset.confirm; } else { b.dataset.confirm = 1; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { b.textContent = 'Xoá hết'; delete b.dataset.confirm; }, 3000); } }
+    return;
+  }
+  if (b.dataset.v) { const box = b.closest('[data-mark]'); const k = 'mark:' + box.dataset.mark; const m = get(k) || {}; const v = m.v === b.dataset.v ? null : b.dataset.v; put(k, { ...m, v }); box.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('sel', x.dataset.v === v)); return; }
+  if (b.dataset.submit) { if (b.dataset.confirm) { put('submit:' + b.dataset.submit, { at: Date.now() }); render(); } else { b.dataset.confirm = 1; b.textContent = 'Bấm lần nữa để nộp'; } return; }
+  if (b.dataset.reopen) { put('submit:' + b.dataset.reopen, null); render(); return; }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-rv]')) { const k = 'mark:' + e.target.closest('[data-mark]').dataset.mark; put(k, { ...(get(k) || {}), rv: e.target.checked }); }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-note]')) { const k = 'mark:' + e.target.closest('[data-mark]').dataset.mark; put(k, { ...(get(k) || {}), note: e.target.value }); }
+});
+function rerenderLine(k){
+  const [tid, i] = k.slice(1).split('-'); for (const l of LESSONS) for (const t of l.tracks) if (t.id === tid) {
+    const el = document.querySelector(`[data-item="${k}"]`); const tmp = document.createElement('div'); tmp.innerHTML = lineItem(t, t.lines[+i], +i);
+    const n = tmp.firstElementChild; el.replaceWith(n); mountPads(n);
+  }
+}
+function renderSideSoft(){ if (tab === 'hw') renderSide(); }
+
+/* ---------- Tab, chế độ, PIN ---------- */
+function render(){
+  $('#tabHw').setAttribute('aria-pressed', tab === 'hw'); $('#tabLi').setAttribute('aria-pressed', tab === 'li');
+  $('#modeS').setAttribute('aria-pressed', mode === 'S'); $('#modeT').setAttribute('aria-pressed', mode === 'T');
+  for (const k in pads) delete pads[k];
+  renderSide(); tab === 'hw' ? renderDay() : renderListen();
+}
+function route(){ const h = location.hash.slice(1); if (h === 'luyen-nghe' || /^t\d/.test(h)) tab = 'li'; else if (h === 'bai-tap' || !h) tab = 'hw'; }
+$('#tabHw').onclick = () => { tab = 'hw'; history.replaceState(null, '', '#bai-tap'); render(); scrollTo(0, 0); };
+$('#tabLi').onclick = () => { tab = 'li'; history.replaceState(null, '', '#luyen-nghe'); render(); scrollTo(0, 0); };
+$('#modeS').onclick = () => { mode = 'S'; render(); };
+$('#modeT').onclick = () => {
+  if (mode === 'T') return;
+  let ok = false; try { ok = sessionStorage.getItem('eps-t') === '1'; } catch (e) {}
+  if (ok || !CFG.teacherPin) { mode = 'T'; render(); return; }
+  $('#pinDlg').classList.add('open'); $('#pinIn').value = ''; $('#pinErr').hidden = true; $('#pinIn').focus();
+};
+$('#pinNo').onclick = () => $('#pinDlg').classList.remove('open');
+const tryPin = () => { if ($('#pinIn').value === String(CFG.teacherPin)) { try { sessionStorage.setItem('eps-t', '1'); } catch (e) {} $('#pinDlg').classList.remove('open'); mode = 'T'; render(); } else $('#pinErr').hidden = false; };
+$('#pinOk').onclick = tryPin; $('#pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); if (e.key === 'Escape') $('#pinDlg').classList.remove('open'); });
+window.addEventListener('hashchange', () => { const before = tab; route(); if (before !== tab) render(); });
+
+route(); render();
+if (S.remote) { pull().then(() => render()); setInterval(() => { if (!document.hidden) pull(); }, 15000); }
+}
+</script>
+</body>
+</html>
