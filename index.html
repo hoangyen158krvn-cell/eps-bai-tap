@@ -61,7 +61,7 @@ h2{font-size:20px;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{background:var(--blue-bg);color:var(--blue2);border-radius:8px;padding:5px 11px;font-size:15px}.chip small{color:var(--mute);font-size:12px;margin-left:4px}
 .q{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
-.q.ok{background:var(--ok-bg);border-color:transparent}.q.bad{background:var(--warn-bg);border-color:transparent}
+.q.ok{background:var(--ok-bg);border-color:transparent}.q.pick{background:var(--blue-bg);border-color:transparent}.q.pick .blank{color:var(--blue2);border-color:var(--blue2)}.q.bad{background:var(--warn-bg);border-color:transparent}
 .q .s{font-size:18px;flex:1 1 220px}
 .blank{display:inline-block;min-width:60px;text-align:center;border-bottom:2px solid #8A92A3;font-weight:700;padding:0 4px}
 .q.ok .blank{color:var(--ok);border-color:var(--ok)}.q.bad .blank{color:var(--warn);border-color:var(--warn)}
@@ -325,7 +325,7 @@ function teacherBox(key, auto){
     <label class="cnt row" style="gap:6px"><input type="checkbox" data-rv ${m.rv ? 'checked' : ''} style="width:18px;height:18px"> Đưa vào ôn lại</label></div>
     <textarea data-note placeholder="Ghi chú cho em…">${esc(m.note || '')}</textarea></div>`;
 }
-function ansBox(text){ return (isTeacher() || submitted(dayId)) ? `<div class="ans ko"><b>Đáp án</b>${esc(text)}</div>` : ''; }
+function ansBox(text){ return isTeacher() ? `<div class="ans ko"><b>Đáp án</b>${esc(text)}</div>` : ''; }
 
 function inkItem(day, part, it, i){
   const key = `${day.id}-${part.id}-${i}`;
@@ -347,13 +347,13 @@ function heardTxt(key){ const n = (get('work:' + key) || {}).plays || 0; return 
 function choiceItem(day, part, it, i){
   const key = `${day.id}-${part.id}-${i}`;
   const w = get('work:' + key) || {};
-  const st = w.choice ? (w.choice === it.ans ? 'ok' : 'bad') : '';
+  const st = w.choice ? (!isTeacher() ? 'pick' : w.choice === it.ans ? 'ok' : 'bad') : '';
   return `<div class="item" style="padding:0;border:0" data-item="${key}"><div class="q ${st}">
     <span class="n">${i+1}</span>
     ${it.say ? `<button class="play" aria-label="Nghe câu ${i+1}" data-say="${part.id}|${i}">${PLAY}</button>` : ''}
     <span class="s ko">${esc(it.pre)}<span class="blank">${esc(w.choice || '')}</span>${esc(it.post)}</span>
     <span class="opts">${part.opts.map(o => `<button class="opt ko" data-choose="${key}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</span>
-    <span class="res">${st === 'ok' ? 'Đúng' : st === 'bad' ? 'Chọn lại' : ''}</span>
+    <span class="res">${st === 'ok' ? 'Đúng' : st === 'bad' ? 'Sai · đáp án: ' + esc(it.ans) : ''}</span>
   </div><div data-tb>${teacherBox(key, true)}</div></div>`;
 }
 
@@ -377,13 +377,13 @@ function renderDay(){
       const key = `${day.id}-${part.id}`;
       html += `<div class="plan">${part.plan.map(x => `<div><b>${esc(x[0])}</b><span class="ko">${esc(x[1])}</span></div>`).join('')}</div>
         <div class="item" data-item="${key}" style="border:0;padding:0"><div class="pad" data-pad="${key}" data-h="620" data-rows="6"></div>${padTools(key)}
-        ${(isTeacher() || submitted(day.id)) ? `<div class="row" style="margin-top:8px"><button class="play" aria-label="Nghe bài mẫu" data-part="${part.id}" data-saytext="${esc(part.say)}">${PLAY}</button><span class="cnt">Nghe bài mẫu</span></div>` : ''}
+        ${isTeacher() ? `<div class="row" style="margin-top:8px"><button class="play" aria-label="Nghe bài mẫu" data-part="${part.id}" data-saytext="${esc(part.say)}">${PLAY}</button><span class="cnt">Nghe bài mẫu</span></div>` : ''}
         <div data-ans>${ansBox(part.ans)}</div><div data-tb>${teacherBox(key)}</div></div>`;
     }
     html += '</section>';
   }
-  html += `<div class="foot"><span class="cnt">${submitted(day.id) ? 'Em đã nộp bài. Đáp án đã mở.' : 'Đáp án sẽ mở sau khi bấm Nộp bài.'}</span>
-    ${isTeacher() ? `<button class="btn" data-reopen="${day.id}">Đóng đáp án lại (cho em làm lại)</button>` : `<button class="btn primary" data-submit="${day.id}" ${submitted(day.id) ? 'disabled' : ''}>${submitted(day.id) ? 'Đã nộp' : 'Nộp bài ' + esc(day.label)}</button>`}</div>`;
+  html += `<div class="foot"><span class="cnt">${isTeacher() ? (submitted(day.id) ? 'Em đã nộp bài.' : 'Em chưa nộp bài.') : (submitted(day.id) ? 'Em đã nộp bài. Chị sẽ chữa và ghi chú ngay trong trang.' : 'Làm xong hết thì bấm Nộp bài.')}</span>
+    ${isTeacher() ? `<button class="btn" data-reopen="${day.id}">Mở lại nút nộp bài cho em</button>` : `<button class="btn primary" data-submit="${day.id}" ${submitted(day.id) ? 'disabled' : ''}>${submitted(day.id) ? 'Đã nộp' : 'Nộp bài ' + esc(day.label)}</button>`}</div>`;
   main.innerHTML = html;
   mountPads(main);
   updateScores(day);
@@ -398,6 +398,7 @@ function labelOf(k){ const [d, p, i] = k.split('-'); const day = DAYS.find(x => 
 function updateScores(day){
   for (const part of day.parts) if (part.type === 'choice') {
     const el = document.querySelector(`[data-score="${part.id}"]`); if (!el) continue;
+    if (!isTeacher()) { el.textContent = ''; continue; }
     let ok = 0, n = 0; part.items.forEach((it, i) => { const w = get(`work:${day.id}-${part.id}-${i}`) || {}; if (w.choice) { n++; if (w.choice === it.ans) ok++; } });
     el.textContent = n ? `Đúng ${ok}/${part.items.length} câu` : '';
   }

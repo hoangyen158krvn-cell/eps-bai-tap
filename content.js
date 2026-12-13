@@ -66,7 +66,7 @@ window.DAYS = [
     {
       id: "p3", type: "choice",
       title: "Phần 3 · Từ để hỏi",
-      note: "Bấm nghe câu hỏi, rồi chọn từ để hỏi đúng. Đúng hiện xanh, sai hiện cam để chọn lại.",
+      note: "Bấm nghe câu hỏi, rồi chọn từ để hỏi đúng.",
       bank: [["뭐","cái gì"],["누구","ai"],["언제","khi nào"],["어디","ở đâu"],["몇","mấy"],["무슨","gì (+ danh từ)"],["어느","nào"]],
       opts: ["뭐","누구","언제","어디","몇","무슨","어느"],
       items: [
@@ -157,7 +157,7 @@ window.LESSONS = [
       {sp:"1", ko:"여: 몇 시에 점심을 먹었습니까?\n남: 열두 시 반에 먹었습니다.", vi:"Câu 1: chọn tranh đúng (11:00 / 11:30 / 12:00 / 12:30).", a:"audio/t57-q1.mp3"},
       {sp:"2", ko:"남: 오늘 저녁에 뭐 합니까?\n여: 커피숍에서 친구를 만납니다.", vi:"Câu 2: chọn tranh đúng.", a:"audio/t57-q2.mp3"},
       {sp:"3", ko:"여: 오전에 뭐 했습니까?\n남: 공원에서 산책했습니다.", vi:"Câu 3: chọn tranh đúng.", a:"audio/t57-q3.mp3"},
-      {sp:"4", ko:"남: 몇 시에 출근합니까?", vi:"Câu 4: chọn câu trả lời đúng. ① 매일 출근합니다 ② 버스로 출근합니다 ③ 아침 8시에 출근합니다 ④ 칼로 씨하고 같이 출근합니다. Đáp án: ③", a:"audio/t57-q4.mp3"}
+      {sp:"4", ko:"남: 몇 시에 출근합니까?", vi:"Câu 4: chọn câu trả lời đúng. ① 매일 출근합니다 ② 버스로 출근합니다 ③ 아침 8시에 출근합니다 ④ 칼로 씨하고 같이 출근합니다.", a:"audio/t57-q4.mp3"}
     ]}
   ]
 },
