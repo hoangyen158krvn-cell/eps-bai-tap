@@ -352,7 +352,7 @@ function choiceItem(day, part, it, i){
     <span class="n">${i+1}</span>
     ${it.say ? `<button class="play" aria-label="Nghe câu ${i+1}" data-say="${part.id}|${i}">${PLAY}</button>` : ''}
     <span class="s ko">${esc(it.pre)}<span class="blank">${esc(w.choice || '')}</span>${esc(it.post)}</span>
-    <span class="opts">${part.opts.map(o => `<button class="opt ko" data-choose="${key}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</span>
+    <span class="opts">${(it.opts || part.opts).map(o => `<button class="opt ko" data-choose="${key}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</span>
     <span class="res">${st === 'ok' ? 'Đúng' : st === 'bad' ? 'Sai · đáp án: ' + esc(it.ans) : ''}</span>
   </div><div data-tb>${teacherBox(key, true)}</div></div>`;
 }
