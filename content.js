@@ -132,6 +132,89 @@ window.DAYS = [
       ]
     }
   ]
+},
+{
+  id: "d2",
+  label: "Ngày 2",
+  date: "T3 15/12/2026",
+  title: "계절과 날씨 · Từ vựng mùa và thời tiết",
+  book: "Sách EPS quyển 1, bài 7",
+  goal: "Nghe là nhận ra và viết đúng từ vựng về mùa, thời tiết (봄, 여름, 가을, 겨울, 덥다, 춥다…); phân biệt 춥다 với 차갑다, 덥다 với 뜨겁다; nghe và chép được câu hỏi đáp “겨울은 어때요? 너무 추워요.”.",
+  parts: [
+    {
+      id: "p1", type: "inkList", cols: 2,
+      title: "Phần 1 · Nghe từ, viết chữ Hàn",
+      note: "Nghe từ rồi viết bằng chữ Hàn. Chú ý 겨울 (mùa đông) đọc là “겨울”, không phải “거울”.",
+      items: [
+        {say:"계절", ans:"계절 · mùa"},
+        {say:"날씨", ans:"날씨 · thời tiết"},
+        {say:"봄", ans:"봄 · mùa xuân"},
+        {say:"여름", ans:"여름 · mùa hè"},
+        {say:"가을", ans:"가을 · mùa thu"},
+        {say:"겨울", ans:"겨울 · mùa đông"},
+        {say:"따뜻하다", ans:"따뜻하다 · ấm áp"},
+        {say:"덥다", ans:"덥다 · nóng (trời)"},
+        {say:"시원하다", ans:"시원하다 · mát mẻ"},
+        {say:"춥다", ans:"춥다 · lạnh (trời)"},
+        {say:"차갑다", ans:"차갑다 · lạnh (đồ vật, đồ uống)"},
+        {say:"뜨겁다", ans:"뜨겁다 · nóng (đồ vật, đồ uống)"},
+        {say:"쉽다", ans:"쉽다 · dễ"},
+        {say:"어렵다", ans:"어렵다 · khó"},
+        {say:"조금", ans:"조금 · một chút, hơi"},
+        {say:"너무", ans:"너무 · quá, rất"}
+      ]
+    },
+    {
+      id: "p2", type: "choice",
+      title: "Phần 2 · Nghe từ, chọn nghĩa",
+      note: "Bấm nghe từ, rồi chọn nghĩa tiếng Việt đúng. Cẩn thận các cặp dễ nhầm: 춥다 / 차갑다, 덥다 / 뜨겁다.",
+      opts: [],
+      items: [
+        {pre:"", post:"", say:"겨울", ans:"mùa đông", opts:["mùa thu","mùa đông","mùa hè","mùa xuân"]},
+        {pre:"", post:"", say:"춥다", ans:"lạnh (trời)", opts:["lạnh (đồ vật)","nóng (trời)","lạnh (trời)","mát mẻ"]},
+        {pre:"", post:"", say:"뜨겁다", ans:"nóng (đồ vật)", opts:["nóng (trời)","nóng (đồ vật)","ấm áp","lạnh (đồ vật)"]},
+        {pre:"", post:"", say:"가을", ans:"mùa thu", opts:["mùa đông","mùa xuân","mùa thu","mùa hè"]},
+        {pre:"", post:"", say:"시원하다", ans:"mát mẻ", opts:["ấm áp","mát mẻ","khó","lạnh (trời)"]},
+        {pre:"", post:"", say:"차갑다", ans:"lạnh (đồ vật)", opts:["lạnh (trời)","nóng (đồ vật)","mát mẻ","lạnh (đồ vật)"]},
+        {pre:"", post:"", say:"여름", ans:"mùa hè", opts:["mùa hè","mùa xuân","mùa đông","mùa thu"]},
+        {pre:"", post:"", say:"덥다", ans:"nóng (trời)", opts:["nóng (đồ vật)","lạnh (trời)","nóng (trời)","dễ"]},
+        {pre:"", post:"", say:"어렵다", ans:"khó", opts:["dễ","khó","quá, rất","ấm áp"]},
+        {pre:"", post:"", say:"따뜻하다", ans:"ấm áp", opts:["mát mẻ","nóng (trời)","ấm áp","lạnh (trời)"]},
+        {pre:"", post:"", say:"쉽다", ans:"dễ", opts:["khó","dễ","một chút","mùa"]},
+        {pre:"", post:"", say:"날씨", ans:"thời tiết", opts:["mùa","thời tiết","mùa xuân","hôm nay"]}
+      ]
+    },
+    {
+      id: "p3", type: "inkList", cols: 1,
+      title: "Phần 3 · Nghe câu ngắn, chép lại",
+      note: "Nghe rồi chép lại cả câu. 덥다 → 더워요, 춥다 → 추워요, 차갑다 → 차가워요 (ㅂ đổi thành 우).",
+      items: [
+        {say:"너무 추워요.", ans:"너무 추워요."},
+        {say:"조금 더워요.", ans:"조금 더워요."},
+        {say:"가을은 시원해요.", ans:"가을은 시원해요."},
+        {say:"봄은 따뜻해요.", ans:"봄은 따뜻해요."},
+        {say:"물이 차가워요.", ans:"물이 차가워요."},
+        {say:"커피가 뜨거워요.", ans:"커피가 뜨거워요."},
+        {say:"한국어 공부가 쉬워요.", ans:"한국어 공부가 쉬워요."},
+        {say:"영어 공부가 너무 어려워요.", ans:"영어 공부가 너무 어려워요."},
+        {say:"겨울은 너무 추워요.", ans:"겨울은 너무 추워요."},
+        {say:"여름은 너무 더워요.", ans:"여름은 너무 더워요."}
+      ]
+    },
+    {
+      id: "p4", type: "inkList", cols: 1, tall: true,
+      title: "Phần 4 · Nghe và chép lại hỏi đáp",
+      note: "가 hỏi, 나 trả lời. Nghe rồi chép lại cả hai câu. Nghe nhiều lần cũng được, cố gắng không mở chữ.",
+      items: [
+        {say:["무슨 계절이에요?","겨울이에요."], ans:"가: 무슨 계절이에요?\n나: 겨울이에요."},
+        {say:["겨울은 어때요?","너무 추워요."], ans:"가: 겨울은 어때요?\n나: 너무 추워요."},
+        {say:["주스는 어때요?","너무 차가워요."], ans:"가: 주스는 어때요?\n나: 너무 차가워요."},
+        {say:["오늘은 날씨가 어때요?","너무 더워요."], ans:"가: 오늘은 날씨가 어때요?\n나: 너무 더워요."},
+        {say:["가을은 날씨가 어때요?","시원해요."], ans:"가: 가을은 날씨가 어때요?\n나: 시원해요."},
+        {say:["한국어 공부는 어때요?","조금 어려워요."], ans:"가: 한국어 공부는 어때요?\n나: 조금 어려워요."}
+      ]
+    }
+  ]
 }
 ];
 
