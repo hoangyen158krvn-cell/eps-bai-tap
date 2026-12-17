@@ -215,11 +215,142 @@ window.DAYS = [
       ]
     }
   ]
+},
+{
+  id: "d3",
+  label: "Ngày 3",
+  date: "T5 17/12/2026",
+  title: "날씨와 ‘안’ · Thời tiết và câu phủ định",
+  book: "Sách EPS quyển 1, bài 7 (trang 111–115)",
+  goal: "Nghe và viết đúng từ vựng thời tiết (맑다, 흐리다, 비가 오다, 바람이 불다…); chia đúng đuôi 아요/어요; nói câu phủ định bằng 2 cách: 안 + động từ và động từ + 지 않아요; nhớ 공부 안 해요, không nói 안 공부해요.",
+  parts: [
+    {
+      id: "p1", type: "inkList", cols: 2,
+      title: "Phần 1 · Nghe từ thời tiết, viết chữ Hàn",
+      note: "Nghe cụm từ rồi viết bằng chữ Hàn. Chú ý: 비가 오다 (mưa), 눈이 오다 (tuyết rơi), 바람이 불다 (gió thổi), 그치다 (tạnh, ngừng).",
+      items: [
+        {say:"날씨", ans:"날씨 · thời tiết"},
+        {say:"날씨가 좋다", ans:"날씨가 좋다 · thời tiết đẹp"},
+        {say:"날씨가 나쁘다", ans:"날씨가 나쁘다 · thời tiết xấu"},
+        {say:"맑다", ans:"맑다 · trời trong, nắng ráo"},
+        {say:"흐리다", ans:"흐리다 · trời âm u, nhiều mây"},
+        {say:"바람이 불다", ans:"바람이 불다 · gió thổi"},
+        {say:"비가 오다", ans:"비가 오다 · trời mưa"},
+        {say:"비가 그치다", ans:"비가 그치다 · tạnh mưa"},
+        {say:"눈이 오다", ans:"눈이 오다 · tuyết rơi"},
+        {say:"눈이 그치다", ans:"눈이 그치다 · tuyết ngừng rơi"},
+        {say:"많이", ans:"많이 · nhiều"},
+        {say:"정말", ans:"정말 · thật sự, rất"},
+        {say:"별로", ans:"별로 · không … lắm (đi với câu phủ định)"},
+        {say:"여보세요?", ans:"여보세요? · A lô? (nghe điện thoại)"}
+      ]
+    },
+    {
+      id: "p2", type: "inkList", cols: 2,
+      title: "Phần 2 · Nghe từ gốc, viết dạng 아요/어요",
+      note: "Nghe động từ, tính từ ở dạng gốc (…다), rồi viết dạng đuôi 아요/어요. Ví dụ: 좋다 → 좋아요. Nhớ: 나쁘다 → 나빠요 (mất ㅡ), 흐리다 → 흐려요, 오다 → 와요, 덥다 → 더워요 (ㅂ đổi thành 우).",
+      items: [
+        {say:"좋다", ans:"좋아요"},
+        {say:"나쁘다", ans:"나빠요"},
+        {say:"맑다", ans:"맑아요"},
+        {say:"흐리다", ans:"흐려요"},
+        {say:"불다", ans:"불어요"},
+        {say:"오다", ans:"와요"},
+        {say:"그치다", ans:"그쳐요"},
+        {say:"많다", ans:"많아요"},
+        {say:"덥다", ans:"더워요"},
+        {say:"춥다", ans:"추워요"},
+        {say:"시원하다", ans:"시원해요"},
+        {say:"따뜻하다", ans:"따뜻해요"}
+      ]
+    },
+    {
+      id: "p3", type: "inkList", cols: 1, tall: true,
+      title: "Phần 3 · Nghe hỏi đáp “날씨가 어때요?”, chép lại",
+      note: "가 hỏi, 나 trả lời. Nghe rồi chép lại cả hai câu. Nghe nhiều lần cũng được, cố gắng không mở chữ.",
+      items: [
+        {say:["오늘 날씨가 어때요?","날씨가 좋아요."], ans:"가: 오늘 날씨가 어때요?\n나: 날씨가 좋아요."},
+        {say:["오늘 날씨가 어때요?","비가 와요."], ans:"가: 오늘 날씨가 어때요?\n나: 비가 와요."},
+        {say:["지금 날씨가 어때요?","눈이 와요."], ans:"가: 지금 날씨가 어때요?\n나: 눈이 와요."},
+        {say:["날씨가 어때요?","바람이 불어요."], ans:"가: 날씨가 어때요?\n나: 바람이 불어요."},
+        {say:["오늘 날씨가 어때요?","조금 흐려요."], ans:"가: 오늘 날씨가 어때요?\n나: 조금 흐려요."},
+        {say:["오늘은 날씨가 어때요?","맑아요."], ans:"가: 오늘은 날씨가 어때요?\n나: 맑아요."},
+        {say:["하노이는 날씨가 어때요?","비가 많이 와요."], ans:"가: 하노이는 날씨가 어때요?\n나: 비가 많이 와요."},
+        {say:["겨울은 날씨가 어때요?","정말 추워요."], ans:"가: 겨울은 날씨가 어때요?\n나: 정말 추워요."}
+      ]
+    },
+    {
+      id: "p4", type: "inkList", cols: 1, tall: true,
+      title: "Phần 4 · Đổi sang câu phủ định, viết 2 cách",
+      note: "Nghe câu, rồi viết câu phủ định theo 2 cách. Cách 1: 안 + động từ (비가 안 와요). Cách 2: động từ bỏ 다 + 지 않아요 (비가 오지 않아요). Với động từ “danh từ + 하다”, 안 đứng giữa: 공부 안 해요, 일 안 해요.",
+      items: [
+        {say:"비가 와요.", show:"비가 와요.", ans:"비가 안 와요.\n비가 오지 않아요."},
+        {say:"눈이 와요.", show:"눈이 와요.", ans:"눈이 안 와요.\n눈이 오지 않아요."},
+        {say:"날씨가 좋아요.", show:"날씨가 좋아요.", ans:"날씨가 안 좋아요.\n날씨가 좋지 않아요."},
+        {say:"바람이 불어요.", show:"바람이 불어요.", ans:"바람이 안 불어요.\n바람이 불지 않아요."},
+        {say:"추워요.", show:"추워요.", ans:"안 추워요.\n춥지 않아요."},
+        {say:"커피를 마셔요.", show:"커피를 마셔요.", ans:"커피를 안 마셔요.\n커피를 마시지 않아요."},
+        {say:"밥을 먹어요.", show:"밥을 먹어요.", ans:"밥을 안 먹어요.\n밥을 먹지 않아요."},
+        {say:"한국어를 공부해요.", show:"한국어를 공부해요.", ans:"한국어를 공부 안 해요.\n한국어를 공부하지 않아요."},
+        {say:"오늘은 일해요.", show:"오늘은 일해요.", ans:"오늘은 일 안 해요.\n오늘은 일하지 않아요."},
+        {say:"주말에 운동해요.", show:"주말에 운동해요.", ans:"주말에 운동 안 해요.\n주말에 운동하지 않아요."}
+      ]
+    },
+    {
+      id: "p5", type: "choice",
+      title: "Phần 5 · Chọn cách nói đúng",
+      note: "Bấm chọn từ đúng để điền vào chỗ trống. Chú ý: 많이 đứng trước động từ (많이 와요), 많아요 đứng cuối câu (사람이 많아요). 별로 luôn đi với câu phủ định.",
+      opts: [],
+      items: [
+        {pre:"오늘은 ", post:".", ans:"공부 안 해요", opts:["안 공부해요","공부 안 해요"]},
+        {pre:"저는 주말에 ", post:".", ans:"일 안 해요", opts:["일 안 해요","안 일해요"]},
+        {pre:"저는 커피를 ", post:".", ans:"안 마셔요", opts:["마셔 안 해요","안 마셔요"]},
+        {pre:"눈이 ", post:".", ans:"오지 않아요", opts:["오지 않아요","안 오지 않아요"]},
+        {pre:"오늘은 별로 ", post:".", ans:"안 더워요", opts:["더워요","안 더워요"]},
+        {pre:"비가 ", post:" 와요.", ans:"많이", opts:["많아요","많이"]},
+        {pre:"서울에 사람이 ", post:".", ans:"많아요", opts:["많이","많아요"]},
+        {pre:"오늘은 날씨가 ", post:".", ans:"나빠요", opts:["나쁘어요","나빠요"]},
+        {pre:"오늘은 하늘이 ", post:".", ans:"흐려요", opts:["흐려요","흐러요"]},
+        {pre:"가: 비가 와요?  나: 아니요, ", post:".", ans:"비가 안 와요", opts:["비가 와요","비가 안 와요"]},
+        {pre:"", post:" 투이 씨, 지금 날씨가 어때요?", ans:"여보세요?", opts:["안녕히 가세요.","여보세요?"]},
+        {pre:"겨울은 ", post:" 추워요. (= 너무)", ans:"정말", opts:["정말","별로"]}
+      ]
+    },
+    {
+      id: "p6", type: "inkList", cols: 1, tall: true,
+      title: "Phần 6 · Nghe và chép lại hỏi đáp phủ định",
+      note: "가 hỏi, 나 trả lời “아니요, …”. Nghe rồi chép lại cả hai câu.",
+      items: [
+        {say:["눈이 와요?","아니요, 눈이 안 와요."], ans:"가: 눈이 와요?\n나: 아니요, 눈이 안 와요."},
+        {say:["날씨가 좋아요?","아니요, 날씨가 안 좋아요."], ans:"가: 날씨가 좋아요?\n나: 아니요, 날씨가 안 좋아요."},
+        {say:["바람이 불어요?","아니요, 바람이 안 불어요."], ans:"가: 바람이 불어요?\n나: 아니요, 바람이 안 불어요."},
+        {say:["추워요?","아니요, 춥지 않아요."], ans:"가: 추워요?\n나: 아니요, 춥지 않아요."},
+        {say:["커피를 마셔요?","아니요, 커피를 안 마셔요. 주스를 마셔요."], ans:"가: 커피를 마셔요?\n나: 아니요, 커피를 안 마셔요. 주스를 마셔요."},
+        {say:["오늘 일해요?","아니요, 오늘은 일 안 해요."], ans:"가: 오늘 일해요?\n나: 아니요, 오늘은 일 안 해요."},
+        {say:["많이 더워요?","아니요, 별로 안 더워요."], ans:"가: 많이 더워요?\n나: 아니요, 별로 안 더워요."},
+        {say:["밥을 먹어요?","아니요, 밥을 안 먹어요. 빵을 먹어요."], ans:"가: 밥을 먹어요?\n나: 아니요, 밥을 안 먹어요. 빵을 먹어요."}
+      ]
+    }
+  ]
 }
 ];
 
 // Luyện nghe theo giáo trình. Mỗi câu là một đoạn cắt từ file nghe của sách.
 window.LESSONS = [
+{
+  id: "b7", name: "Bài 7 · 계절과 날씨",
+  tracks: [
+    { id: "t58", name: "Track 58 · Hội thoại 1", all: "audio/t58-all.mp3", lines: [
+      {sp:"칼로", ko:"자야 씨는 무슨 계절을 좋아해요?", vi:"Jaya thích mùa nào?", a:"audio/t58-1.mp3"},
+      {sp:"자야", ko:"저는 여름을 좋아해요.", vi:"Tôi thích mùa hè.", a:"audio/t58-2.mp3"},
+      {sp:"칼로", ko:"몽골의 겨울은 어때요?", vi:"Mùa đông ở Mông Cổ thế nào?", a:"audio/t58-3.mp3"},
+      {sp:"자야", ko:"몽골의 겨울은 너무 추워요.", vi:"Mùa đông ở Mông Cổ lạnh lắm.", a:"audio/t58-4.mp3"}
+    ], qs: [
+      {q:"자야 씨는 무슨 계절을 좋아해요?", vi:"Jaya thích mùa nào?", ans:"여름을 좋아해요."},
+      {q:"몽골의 겨울은 날씨가 어때요?", vi:"Mùa đông ở Mông Cổ thời tiết thế nào?", ans:"너무 추워요."}
+    ]}
+  ]
+},
 {
   id: "b6", name: "Bài 6 · 하루 일과",
   tracks: [
@@ -253,6 +384,9 @@ window.LESSONS = [
       {sp:"푸캄", ko:"일요일에 운동해요.", vi:"Chủ nhật tôi tập thể dục.", a:"audio/t48-3.mp3"},
       {sp:"칼로", ko:"오늘은 뭐 해요?", vi:"Hôm nay bạn làm gì?", a:"audio/t48-4.mp3"},
       {sp:"푸캄", ko:"오늘은 영화를 봐요.", vi:"Hôm nay tôi xem phim.", a:"audio/t48-5.mp3"}
+    ], qs: [
+      {q:"푸캄 씨는 매일 한국어를 배워요?", vi:"Phukham ngày nào cũng học tiếng Hàn à?", ans:"아니요, 토요일에 한국어를 공부해요."},
+      {q:"푸캄 씨는 일요일에 뭐 해요?", vi:"Chủ nhật Phukham làm gì?", ans:"일요일에 운동해요."}
     ]},
     { id: "t50", name: "Track 50 · Hội thoại 2", all: "audio/t50-all.mp3", lines: [
       {sp:"프엉", ko:"생일이 언제예요?", vi:"Sinh nhật bạn là khi nào?", a:"audio/t50-1.mp3"},
@@ -260,6 +394,23 @@ window.LESSONS = [
       {sp:"프엉", ko:"생일에 뭐 했어요?", vi:"Vào sinh nhật bạn đã làm gì?", a:"audio/t50-3.mp3"},
       {sp:"다라", ko:"친구가 기숙사에 왔어요.", vi:"Bạn tôi đã đến ký túc xá.", a:"audio/t50-4.mp3"},
       {sp:"다라", ko:"케이크를 먹었어요.", vi:"Tôi đã ăn bánh kem.", a:"audio/t50-5.mp3"}
+    ], qs: [
+      {q:"다라 씨 생일은 언제예요?", vi:"Sinh nhật Dara là khi nào?", ans:"5월 20일이에요."},
+      {q:"다라 씨는 생일에 뭐 했어요?", vi:"Vào sinh nhật Dara đã làm gì?", ans:"친구가 기숙사에 왔어요. 케이크를 먹었어요."}
+    ]}
+  ]
+},
+{
+  id: "b4", name: "Bài 4 · 동작과 사물",
+  tracks: [
+    { id: "t45", name: "Track 45 · Hội thoại 2", all: "audio/t45-all.mp3", lines: [
+      {sp:"프엉", ko:"왕민 씨, 지금 뭐 해요?", vi:"Wangmin, bây giờ bạn đang làm gì?", a:"audio/t45-1.mp3"},
+      {sp:"왕민", ko:"저는 텔레비전을 봐요.", vi:"Tôi đang xem tivi.", a:"audio/t45-2.mp3"},
+      {sp:"왕민", ko:"프엉 씨도 지금 텔레비전을 봐요?", vi:"Phương cũng đang xem tivi à?", a:"audio/t45-3.mp3"},
+      {sp:"프엉", ko:"아니요. 저는 밥을 먹어요.", vi:"Không. Tôi đang ăn cơm.", a:"audio/t45-4.mp3"}
+    ], qs: [
+      {q:"왕민 씨는 지금 뭐 해요?", vi:"Wangmin bây giờ đang làm gì?", ans:"텔레비전을 봐요."},
+      {q:"프엉 씨는 지금 텔레비전을 봐요?", vi:"Phương bây giờ đang xem tivi à?", ans:"아니요, 밥을 먹어요."}
     ]}
   ]
 }

@@ -336,6 +336,7 @@ function inkItem(day, part, it, i){
       <button class="btn" data-say="${part.id}|${i}|slow">Chậm</button>
       <span class="cnt" data-heard>${heardTxt(key)}</span>
     </div>
+    ${it.show ? `<div class="kotxt ko" style="margin-top:6px">${esc(it.show)}</div>` : ''}
     <div class="pad" data-pad="${key}" data-h="${h}" data-rows="${rows}"></div>
     ${padTools(key)}
     <div data-ans>${ansBox(it.ans)}</div>
@@ -414,7 +415,8 @@ function renderListen(){
   for (const l of LESSONS) for (const t of l.tracks) {
     html += `<section class="card" id="${t.id}"><div class="kick ko">${esc(l.name)}</div><h2>${esc(t.name)}</h2>
       ${t.all ? `<div class="row" style="margin:10px 0 14px"><button class="play" aria-label="Nghe cả bài" data-file="${t.all}">${PLAY}</button><span class="cnt">Nghe cả bài trước</span></div>` : '<div style="height:12px"></div>'}
-      <div class="grid">${t.lines.map((ln, i) => lineItem(t, ln, i)).join('')}</div></section>`;
+      <div class="grid">${t.lines.map((ln, i) => lineItem(t, ln, i)).join('')}</div>
+      ${t.qs ? `<h2 style="margin-top:22px">Trả lời câu hỏi</h2><p class="note">Nghe cả bài, rồi nghe câu hỏi và viết câu trả lời bằng tiếng Hàn vào ô.</p><div class="grid">${t.qs.map((q, i) => qItem(t, q, i)).join('')}</div>` : ''}</section>`;
   }
   main.innerHTML = html;
   mountPads(main);
@@ -435,6 +437,17 @@ function lineItem(t, ln, i){
     </div>
     <div class="heard ko" data-out>${w.spoken ? spokenHtml(w.spoken) : ''}</div>
     <div data-tb>${teacherBox('L' + key)}</div>
+  </div>`;
+}
+function qItem(t, q, i){
+  const key = `L${t.id}q${i}`;
+  return `<div class="line" data-item="${key}">
+    <div class="row"><span class="n">${i+1}</span><button class="play" aria-label="Nghe câu hỏi ${i+1}" data-qsay="${t.id}|${i}" data-count="${key}">${PLAY}</button>
+      <span class="kotxt ko">${esc(q.q)}</span><span class="cnt" data-heard>${heardTxt(key)}</span></div>
+    <div class="vi" style="margin-top:4px">${esc(q.vi)}</div>
+    <div class="pad" data-pad="${key}" data-h="190" data-rows="1"></div>${padTools(key)}
+    <div data-ans>${ansBox(q.ans)}</div>
+    <div data-tb>${teacherBox(key)}</div>
   </div>`;
 }
 function spokenHtml(s){ return `Em nói: “${esc(s.text)}” · <span class="sc" style="color:${s.score >= 80 ? 'var(--ok)' : 'var(--warn)'}">khớp ${s.score}%</span>`; }
@@ -499,6 +512,13 @@ document.addEventListener('click', e => {
     return;
   }
   if (b.dataset.saytext) { playTts(`audio/tts/${dayId}-${b.dataset.part}.mp3`, b, b.dataset.saytext, 0.85); return; }
+  if (b.dataset.qsay) {
+    const [tid, i] = b.dataset.qsay.split('|'); let q = null;
+    for (const l of LESSONS) for (const t of l.tracks) if (t.id === tid) q = t.qs[+i];
+    playTts(`audio/tts/q-${tid}-${i}.mp3`, b, q.q, 0.9);
+    const k = b.dataset.count; if (k && !isTeacher()) { const w = get('work:' + k) || {}; put('work:' + k, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(k); }
+    return;
+  }
   if (b.dataset.file) {
     playFile(b.dataset.file, b);
     const k = b.dataset.count; if (k && !isTeacher()) { const w = get('work:' + k) || {}; put('work:' + k, { ...w, plays: (w.plays || 0) + 1 }); refreshItem(k); }
