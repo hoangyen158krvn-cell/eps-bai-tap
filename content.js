@@ -436,6 +436,149 @@ window.DAYS = [
     }
   ]
 }
+,
+{
+  id: "d5",
+  label: "Ngày 5",
+  date: "CN 20/12/2026",
+  title: "높임말 · Kính ngữ, từ vựng gia đình",
+  book: "Sách EPS quyển 1, bài 8 (phần mở đầu)",
+  goal: "Nhớ từ vựng gia đình và 가족, 외모, 성격, 높임말, 반말; biết từ kính ngữ (성함, 댁, 연세, 계시다, 드시다, 주무시다, 말씀하시다, 편찮으시다); chia động từ sang kính ngữ ở hiện tại (-(으)세요, -(으)십니다) và quá khứ (-(으)셨어요); dùng 께서, 께서는, 께서도.",
+  parts: [
+    {
+      id: "p1", type: "inkList", cols: 2,
+      title: "Phần 1 · Nghe từ vựng, viết từ và nghĩa",
+      note: "Nghe từ, viết lại bằng tiếng Hàn rồi ghi nghĩa tiếng Việt bên cạnh. Bảo là con trai nên gọi anh trai là 형, chị gái là 누나.",
+      items: [
+        {say:"가족", ans:"가족 · gia đình"},
+        {say:"외모", ans:"외모 · ngoại hình"},
+        {say:"성격", ans:"성격 · tính cách"},
+        {say:"높임말", ans:"높임말 · lời nói kính ngữ"},
+        {say:"반말", ans:"반말 · lời nói trống không (thân mật)"},
+        {say:"할아버지", ans:"할아버지 · ông"},
+        {say:"할머니", ans:"할머니 · bà"},
+        {say:"부모님", ans:"부모님 · bố mẹ (kính ngữ)"},
+        {say:"아버지", ans:"아버지 · bố"},
+        {say:"아빠", ans:"아빠 · bố (thân mật)"},
+        {say:"어머니", ans:"어머니 · mẹ"},
+        {say:"엄마", ans:"엄마 · mẹ (thân mật)"},
+        {say:"형", ans:"형 · anh trai (em trai gọi)"},
+        {say:"오빠", ans:"오빠 · anh trai (em gái gọi)"},
+        {say:"누나", ans:"누나 · chị gái (em trai gọi)"},
+        {say:"언니", ans:"언니 · chị gái (em gái gọi)"},
+        {say:"남편", ans:"남편 · chồng"},
+        {say:"아내", ans:"아내 · vợ"},
+        {say:"남동생", ans:"남동생 · em trai"},
+        {say:"여동생", ans:"여동생 · em gái"},
+        {say:"아들", ans:"아들 · con trai"},
+        {say:"딸", ans:"딸 · con gái"},
+        {say:"형제", ans:"형제 · anh em trai"},
+        {say:"자매", ans:"자매 · chị em gái"},
+        {say:"남매", ans:"남매 · anh em trai gái"}
+      ]
+    },
+    {
+      id: "p2", type: "choice",
+      title: "Phần 2 · Gọi ai là gì?",
+      note: "Bấm chọn từ đúng. Nhớ: em trai gọi anh là 형, gọi chị là 누나; em gái gọi anh là 오빠, gọi chị là 언니.",
+      opts: [],
+      items: [
+        {pre:"Bảo (con trai) gọi chị gái là ", post:".", ans:"누나", opts:["언니","누나"]},
+        {pre:"Bảo (con trai) gọi anh trai là ", post:".", ans:"형", opts:["형","오빠"]},
+        {pre:"Chị Yến (con gái) gọi anh trai là ", post:".", ans:"오빠", opts:["형","오빠"]},
+        {pre:"Chị Yến (con gái) gọi chị gái là ", post:".", ans:"언니", opts:["언니","누나"]},
+        {pre:"아빠 là cách gọi thân mật của ", post:".", ans:"아버지", opts:["아버지","어머니"]},
+        {pre:"엄마 là cách gọi thân mật của ", post:".", ans:"어머니", opts:["아버지","어머니"]},
+        {pre:"아버지 + 어머니 = ", post:"", ans:"부모님", opts:["부모님","형제"]},
+        {pre:"Anh em trai với nhau là ", post:".", ans:"형제", opts:["형제","남매"]},
+        {pre:"Chị em gái với nhau là ", post:".", ans:"자매", opts:["자매","남매"]},
+        {pre:"Anh trai và em gái (hoặc chị gái và em trai) là ", post:".", ans:"남매", opts:["형제","남매"]},
+        {pre:"Vợ gọi chồng mình là ", post:", chồng gọi vợ mình là 아내.", ans:"남편", opts:["남편","아들"]},
+        {pre:"Lời nói thân mật, trống không là ", post:".", ans:"반말", opts:["높임말","반말"]}
+      ]
+    },
+    {
+      id: "p3", type: "inkList", cols: 2,
+      title: "Phần 3 · Nghe từ thường, viết từ kính ngữ",
+      note: "Nghe từ thường, viết từ kính ngữ tương ứng. Ví dụ: 이름 → 성함.",
+      items: [
+        {say:"이름", ans:"성함 · tên"},
+        {say:"집", ans:"댁 · nhà"},
+        {say:"나이", ans:"연세 · tuổi"},
+        {say:"있다", ans:"계시다 · ở, có mặt"},
+        {say:"먹다", ans:"드시다 · ăn"},
+        {say:"마시다", ans:"드시다 · uống"},
+        {say:"자다", ans:"주무시다 · ngủ"},
+        {say:"말하다", ans:"말씀하시다 · nói"},
+        {say:"아프다", ans:"편찮으시다 · ốm, đau"}
+      ]
+    },
+    {
+      id: "p4", type: "inkList", cols: 1,
+      title: "Phần 4 · Chia động từ thường sang kính ngữ",
+      note: "Nghe động từ gốc (…다), viết 3 dạng: hiện tại -(으)세요, hiện tại -(으)십니다, quá khứ -(으)셨어요. Quy tắc: gốc có 받침 thì thêm 으시 (읽다 → 읽으세요); gốc không có 받침 thì thêm 시 (가다 → 가세요); gốc có ㄹ thì bỏ ㄹ rồi thêm 시 (살다 → 사세요). 듣다 đổi ㄷ thành ㄹ rồi thêm 으시 (들으세요).",
+      items: [
+        {say:"가다", ans:"가세요 / 가십니다 / 가셨어요 · đi"},
+        {say:"오다", ans:"오세요 / 오십니다 / 오셨어요 · đến"},
+        {say:"보다", ans:"보세요 / 보십니다 / 보셨어요 · xem"},
+        {say:"하다", ans:"하세요 / 하십니다 / 하셨어요 · làm"},
+        {say:"공부하다", ans:"공부하세요 / 공부하십니다 / 공부하셨어요 · học"},
+        {say:"일하다", ans:"일하세요 / 일하십니다 / 일하셨어요 · làm việc"},
+        {say:"읽다", ans:"읽으세요 / 읽으십니다 / 읽으셨어요 · đọc"},
+        {say:"앉다", ans:"앉으세요 / 앉으십니다 / 앉으셨어요 · ngồi"},
+        {say:"받다", ans:"받으세요 / 받으십니다 / 받으셨어요 · nhận"},
+        {say:"살다", ans:"사세요 / 사십니다 / 사셨어요 · sống (bỏ ㄹ)"},
+        {say:"만들다", ans:"만드세요 / 만드십니다 / 만드셨어요 · làm ra (bỏ ㄹ)"},
+        {say:"듣다", ans:"들으세요 / 들으십니다 / 들으셨어요 · nghe (ㄷ → ㄹ)"}
+      ]
+    },
+    {
+      id: "p5", type: "inkList", cols: 1,
+      title: "Phần 5 · Chia động từ vốn đã là kính ngữ",
+      note: "Những từ vốn đã là kính ngữ này là những từ đã có sẵn 시, nên chỉ cần thay đuôi 시다 bằng 세요, 십니다 hoặc 셨어요, không thêm 시 lần nữa. Ví dụ: 계시다 → 계세요 / 계십니다 / 계셨어요. Viết 계시세요 hay 계시셨어요 là sai.",
+      items: [
+        {say:"계시다", ans:"계세요 / 계십니다 / 계셨어요 · ở (있다)"},
+        {say:"드시다", ans:"드세요 / 드십니다 / 드셨어요 · ăn, uống (먹다, 마시다)"},
+        {say:"주무시다", ans:"주무세요 / 주무십니다 / 주무셨어요 · ngủ (자다)"},
+        {say:"말씀하시다", ans:"말씀하세요 / 말씀하십니다 / 말씀하셨어요 · nói (말하다)"},
+        {say:"편찮으시다", ans:"편찮으세요 / 편찮으십니다 / 편찮으셨어요 · ốm (아프다)"}
+      ]
+    },
+    {
+      id: "p6", type: "choice",
+      title: "Phần 6 · Chọn cách nói đúng",
+      note: "Bấm chọn cách nói đúng. Nói về ông bà, bố mẹ thì dùng kính ngữ: 께서 thay cho 이/가, 께서는 thay cho 은/는, 께서도 thay cho 도.",
+      opts: [],
+      items: [
+        {pre:"할아버지는 댁에 ", post:".", ans:"계세요", opts:["계시세요","계세요"]},
+        {pre:"할머니께서 ", post:".", ans:"주무세요", opts:["자요","주무세요"]},
+        {pre:"아버지께서 밥을 ", post:".", ans:"드세요", opts:["드세요","드시세요"]},
+        {pre:"어머니께서 책을 ", post:".", ans:"읽으세요", opts:["읽세요","읽으세요"]},
+        {pre:"부모님께서 베트남에 ", post:".", ans:"사세요", opts:["살으세요","사세요"]},
+        {pre:"할아버지께서 음악을 ", post:".", ans:"들으세요", opts:["듣으세요","들으세요"]},
+        {pre:"어제 할머니께서 ", post:".", ans:"편찮으셨어요", opts:["편찮으셨어요","편찮으시셨어요"]},
+        {pre:"아버지께서 어제 회사에 ", post:".", ans:"가셨어요", opts:["가셨어요","갔어요"]},
+        {pre:"할아버지", post:" 신문을 읽으세요.", ans:"께서", opts:["가","께서"]},
+        {pre:"아버지", post:" 회사에서 일하세요.", ans:"께서는", opts:["는","께서는"]},
+        {pre:"어머니께서 커피를 드세요. 아버지", post:" 커피를 드세요.", ans:"께서도", opts:["께서도","도"]},
+        {pre:"할머니께서는 ", post:"에 계세요.", ans:"댁", opts:["집","댁"]}
+      ]
+    },
+    {
+      id: "p7", type: "inkList", cols: 1, tall: true,
+      title: "Phần 7 · Nghe và chép lại hội thoại",
+      note: "가 hỏi, 나 trả lời. Nghe rồi chép lại cả hai câu. Chú ý đuôi kính ngữ và 께서, 께서는, 께서도.",
+      items: [
+        {say:["할아버지께서는 어디에 계세요?","댁에 계세요."], ans:"가: 할아버지께서는 어디에 계세요?\n나: 댁에 계세요."},
+        {say:["어머니께서는 지금 뭐 하세요?","책을 읽으세요."], ans:"가: 어머니께서는 지금 뭐 하세요?\n나: 책을 읽으세요."},
+        {say:["아버지께서는 어제 뭐 하셨어요?","회사에서 일하셨어요."], ans:"가: 아버지께서는 어제 뭐 하셨어요?\n나: 회사에서 일하셨어요."},
+        {say:["할머니께서 주무세요?","네, 방에서 주무세요."], ans:"가: 할머니께서 주무세요?\n나: 네, 방에서 주무세요."},
+        {say:["아버지께서 점심을 드셨어요?","네, 드셨어요. 어머니께서도 드셨어요."], ans:"가: 아버지께서 점심을 드셨어요?\n나: 네, 드셨어요. 어머니께서도 드셨어요."},
+        {say:["할아버지께서 편찮으세요?","네, 많이 편찮으세요."], ans:"가: 할아버지께서 편찮으세요?\n나: 네, 많이 편찮으세요."}
+      ]
+    }
+  ]
+}
 ];
 
 // Luyện nghe theo giáo trình. Mỗi câu là một đoạn cắt từ file nghe của sách.
