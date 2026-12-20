@@ -332,6 +332,109 @@ window.DAYS = [
       ]
     }
   ]
+},
+{
+  id: "d4",
+  label: "Ngày 4",
+  date: "T7 19/12/2026",
+  title: "동사 복습 · Ôn động từ, 많이 · 정말 · 별로 · 그럼",
+  book: "Sách EPS quyển 1, bài 6–7 (trang 115–116)",
+  goal: "Chia đúng động từ ở thì hiện tại (아요/어요) và quá khứ (았어요/었어요); nói câu phủ định quá khứ 2 cách (안 씻었어요, 씻지 않았어요); dùng đúng 많이, 정말, 별로 với động từ; biết dùng 그럼 (vậy thì).",
+  parts: [
+    {
+      id: "p1", type: "inkList", cols: 2,
+      title: "Phần 1 · Nghe động từ, viết thì hiện tại và quá khứ",
+      note: "Nghe động từ ở dạng gốc (…다), rồi viết 2 dạng: hiện tại 아요/어요 và quá khứ 았어요/었어요. Ví dụ: 씻다 → 씻어요 / 씻었어요. Nhớ: 보다 → 봐요 / 봤어요, 오다 → 와요 / 왔어요, 그치다 → 그쳐요 / 그쳤어요, …하다 → 해요 / 했어요.",
+      items: [
+        {say:"일어나다", ans:"일어나요 / 일어났어요 · thức dậy"},
+        {say:"씻다", ans:"씻어요 / 씻었어요 · tắm rửa, rửa"},
+        {say:"샤워하다", ans:"샤워해요 / 샤워했어요 · tắm (vòi sen)"},
+        {say:"이를 닦다", ans:"이를 닦아요 / 이를 닦았어요 · đánh răng"},
+        {say:"식사하다", ans:"식사해요 / 식사했어요 · dùng bữa"},
+        {say:"출근하다", ans:"출근해요 / 출근했어요 · đi làm"},
+        {say:"퇴근하다", ans:"퇴근해요 / 퇴근했어요 · tan làm"},
+        {say:"게임하다", ans:"게임해요 / 게임했어요 · chơi game"},
+        {say:"청소하다", ans:"청소해요 / 청소했어요 · dọn dẹp"},
+        {say:"산책하다", ans:"산책해요 / 산책했어요 · đi dạo"},
+        {say:"장을 보다", ans:"장을 봐요 / 장을 봤어요 · đi chợ"},
+        {say:"친구를 만나다", ans:"친구를 만나요 / 친구를 만났어요 · gặp bạn"},
+        {say:"비가 오다", ans:"비가 와요 / 비가 왔어요 · trời mưa"},
+        {say:"비가 그치다", ans:"비가 그쳐요 / 비가 그쳤어요 · tạnh mưa"},
+        {say:"눈이 오다", ans:"눈이 와요 / 눈이 왔어요 · tuyết rơi"},
+        {say:"눈이 그치다", ans:"눈이 그쳐요 / 눈이 그쳤어요 · tuyết ngừng rơi"},
+        {say:"바람이 불다", ans:"바람이 불어요 / 바람이 불었어요 · gió thổi"}
+      ]
+    },
+    {
+      id: "p2", type: "inkList", cols: 1, tall: true,
+      title: "Phần 2 · Đổi sang câu phủ định quá khứ, viết 2 cách",
+      note: "Nghe câu quá khứ, rồi viết câu phủ định theo 2 cách. Cách 1: 안 + động từ (안 씻었어요). Cách 2: động từ bỏ 다 + 지 않았어요 (씻지 않았어요). Với “danh từ + 하다”, 안 đứng giữa: 청소 안 했어요. Chỉ dùng MỘT cách trong một câu, không viết “안 씻지 않았어요”.",
+      items: [
+        {say:"어제 씻었어요.", show:"어제 씻었어요.", ans:"어제 안 씻었어요.\n어제 씻지 않았어요."},
+        {say:"아침에 샤워했어요.", show:"아침에 샤워했어요.", ans:"아침에 샤워 안 했어요.\n아침에 샤워하지 않았어요."},
+        {say:"이를 닦았어요.", show:"이를 닦았어요.", ans:"이를 안 닦았어요.\n이를 닦지 않았어요."},
+        {say:"일곱 시에 일어났어요.", show:"일곱 시에 일어났어요.", ans:"일곱 시에 안 일어났어요.\n일곱 시에 일어나지 않았어요."},
+        {say:"어제 출근했어요.", show:"어제 출근했어요.", ans:"어제 출근 안 했어요.\n어제 출근하지 않았어요."},
+        {say:"주말에 청소했어요.", show:"주말에 청소했어요.", ans:"주말에 청소 안 했어요.\n주말에 청소하지 않았어요."},
+        {say:"마트에서 장을 봤어요.", show:"마트에서 장을 봤어요.", ans:"마트에서 장을 안 봤어요.\n마트에서 장을 보지 않았어요."},
+        {say:"친구를 만났어요.", show:"친구를 만났어요.", ans:"친구를 안 만났어요.\n친구를 만나지 않았어요."},
+        {say:"어제 비가 왔어요.", show:"어제 비가 왔어요.", ans:"어제 비가 안 왔어요.\n어제 비가 오지 않았어요."},
+        {say:"바람이 불었어요.", show:"바람이 불었어요.", ans:"바람이 안 불었어요.\n바람이 불지 않았어요."}
+      ]
+    },
+    {
+      id: "p3", type: "inkList", cols: 1,
+      title: "Phần 3 · Nghe và chép câu có 많이, 정말, 별로, 그럼",
+      note: "많이 (nhiều) và 정말 (thật sự, rất) đứng ngay trước động từ: 많이 먹어요, 정말 좋아해요. 별로 (không … lắm) luôn đi với câu phủ định: 별로 안 먹어요, 별로 없어요. 그럼 = vậy thì.",
+      items: [
+        {say:"많이 먹어요.", ans:"많이 먹어요. · Ăn nhiều."},
+        {say:"주말에 많이 쉬어요.", ans:"주말에 많이 쉬어요. · Cuối tuần nghỉ ngơi nhiều."},
+        {say:"숙제가 많이 있어요.", ans:"숙제가 많이 있어요. · Có nhiều bài tập."},
+        {say:"돈이 많이 있어요.", ans:"돈이 많이 있어요. · Có nhiều tiền."},
+        {say:"어제 비가 많이 왔어요.", ans:"어제 비가 많이 왔어요. · Hôm qua mưa nhiều."},
+        {say:"저는 한국어를 정말 좋아해요.", ans:"저는 한국어를 정말 좋아해요. · Tôi rất thích tiếng Hàn."},
+        {say:"정말 감사합니다.", ans:"정말 감사합니다. · Thật sự cảm ơn."},
+        {say:"오늘은 정말 추워요.", ans:"오늘은 정말 추워요. · Hôm nay lạnh thật."},
+        {say:"저는 아침을 별로 안 먹어요.", ans:"저는 아침을 별로 안 먹어요. · Tôi không ăn sáng mấy."},
+        {say:"돈이 별로 없어요.", ans:"돈이 별로 없어요. · Không có nhiều tiền lắm."},
+        {say:"어제 공부를 별로 안 했어요.", ans:"어제 공부를 별로 안 했어요. · Hôm qua không học mấy."},
+        {say:"그럼 오늘은 집에서 쉬어요.", ans:"그럼 오늘은 집에서 쉬어요. · Vậy thì hôm nay nghỉ ở nhà đi."}
+      ]
+    },
+    {
+      id: "p4", type: "choice",
+      title: "Phần 4 · Chọn cách nói đúng",
+      note: "Bấm chọn từ đúng để điền vào chỗ trống. Chú ý: không dùng 안 và 지 않아요 cùng lúc; 별로 đi với câu phủ định; 많이 đứng trước động từ, 많아요 đứng cuối câu.",
+      opts: [],
+      items: [
+        {pre:"저는 아침을 ", post:".", ans:"안 먹어요", opts:["안 먹지 않아요","안 먹어요"]},
+        {pre:"어제 ", post:".", ans:"청소 안 했어요", opts:["안 청소했어요","청소 안 했어요"]},
+        {pre:"저는 커피를 별로 ", post:".", ans:"안 좋아해요", opts:["좋아해요","안 좋아해요"]},
+        {pre:"돈이 별로 ", post:".", ans:"없어요", opts:["있어요","없어요"]},
+        {pre:"주말에 ", post:" 쉬었어요.", ans:"많이", opts:["많아요","많이"]},
+        {pre:"숙제가 ", post:".", ans:"많아요", opts:["많이","많아요"]},
+        {pre:"한국 음식을 ", post:" 좋아해요.", ans:"정말", opts:["정말","별로"]},
+        {pre:"어제 비가 ", post:".", ans:"왔어요", opts:["와요","왔어요"]},
+        {pre:"가: 오늘 비가 와요.  나: ", post:" 집에서 쉬어요.", ans:"그럼", opts:["그리고","그럼"]},
+        {pre:"아침에 이를 ", post:".", ans:"닦았어요", opts:["닦았어요","닦었어요"]},
+        {pre:"어제 친구를 ", post:".", ans:"만났어요", opts:["만나었어요","만났어요"]},
+        {pre:"어제 바람이 ", post:".", ans:"불었어요", opts:["불았어요","불었어요"]}
+      ]
+    },
+    {
+      id: "p5", type: "inkList", cols: 1, tall: true,
+      title: "Phần 5 · Nghe và chép lại hội thoại",
+      note: "가 hỏi, 나 trả lời. Nghe rồi chép lại cả hai câu. Nghe nhiều lần cũng được, cố gắng không mở chữ.",
+      items: [
+        {say:["어제 많이 먹었어요?","아니요, 별로 안 먹었어요."], ans:"가: 어제 많이 먹었어요?\n나: 아니요, 별로 안 먹었어요."},
+        {say:["여보세요? 지금 뭐 해요?","청소해요."], ans:"가: 여보세요? 지금 뭐 해요?\n나: 청소해요."},
+        {say:["아침에 샤워했어요?","아니요, 샤워하지 않았어요."], ans:"가: 아침에 샤워했어요?\n나: 아니요, 샤워하지 않았어요."},
+        {say:["주말에 뭐 했어요?","장을 봤어요. 그리고 친구를 만났어요."], ans:"가: 주말에 뭐 했어요?\n나: 장을 봤어요. 그리고 친구를 만났어요."},
+        {say:["어제 게임 많이 했어요?","네, 정말 많이 했어요."], ans:"가: 어제 게임 많이 했어요?\n나: 네, 정말 많이 했어요."},
+        {say:["오늘 비가 많이 와요.","그럼 집에서 쉬어요."], ans:"가: 오늘 비가 많이 와요.\n나: 그럼 집에서 쉬어요."}
+      ]
+    }
+  ]
 }
 ];
 
@@ -348,6 +451,16 @@ window.LESSONS = [
     ], qs: [
       {q:"자야 씨는 무슨 계절을 좋아해요?", vi:"Jaya thích mùa nào?", ans:"여름을 좋아해요."},
       {q:"몽골의 겨울은 날씨가 어때요?", vi:"Mùa đông ở Mông Cổ thời tiết thế nào?", ans:"너무 추워요."}
+    ]},
+    { id: "t60", name: "Track 60 · Hội thoại 2", all: "audio/t60-all.mp3", lines: [
+      {sp:"다라", ko:"여보세요? 투이 씨, 하노이는 지금 날씨가 어때요?", vi:"A lô? Thủy ơi, bây giờ thời tiết ở Hà Nội thế nào?", a:"audio/t60-1.mp3"},
+      {sp:"투이", ko:"비가 많이 와요. 서울에도 비가 와요?", vi:"Mưa nhiều lắm. Ở Seoul cũng mưa à?", a:"audio/t60-2.mp3"},
+      {sp:"다라", ko:"아니요, 비가 안 와요.", vi:"Không, không mưa.", a:"audio/t60-3.mp3"},
+      {sp:"투이", ko:"그럼 많이 더워요?", vi:"Vậy thì nóng lắm à?", a:"audio/t60-4.mp3"},
+      {sp:"다라", ko:"오늘은 바람이 불어요. 별로 안 더워요.", vi:"Hôm nay có gió. Không nóng lắm.", a:"audio/t60-5.mp3"}
+    ], qs: [
+      {q:"하노이는 지금 날씨가 좋아요?", vi:"Bây giờ thời tiết ở Hà Nội có đẹp không?", ans:"아니요, 비가 많이 와요."},
+      {q:"서울은 오늘 날씨가 어때요?", vi:"Hôm nay thời tiết ở Seoul thế nào?", ans:"비가 안 와요. 바람이 불어요. 별로 안 더워요."}
     ]}
   ]
 },
