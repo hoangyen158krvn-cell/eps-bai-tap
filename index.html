@@ -29,6 +29,13 @@ main{flex:999 1 560px;display:flex;flex-direction:column;gap:18px;max-width:900p
 .day[aria-current=true]{border:2px solid var(--blue)}
 .day .d{font-size:12px;color:var(--blue);font-weight:600}.day .t{font-size:14px;font-weight:600}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px}.bar i{display:block;height:6px;background:var(--blue);border-radius:3px}
+.trk{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:var(--blue2);text-decoration:none;border-top:1px solid var(--line)}
+.trk:first-of-type{border-top:0}
+.trk .ic{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.trk.part .ic{border-color:var(--blue)}
+.trk.done .ic{background:var(--ok);border-color:var(--ok)}
+.trk .nm{flex:1}.trk .fr{flex:none;color:var(--mute);font-variant-numeric:tabular-nums}
+.trk.done .fr{color:var(--ok);font-weight:600}
 .soon{border:2px dashed var(--line2);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13px}
 .status{font-size:12px;color:var(--mute);padding:4px}
 section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
@@ -245,7 +252,7 @@ function Pad(el, key, h, rows){
   const pt = e => { const r = cv.getBoundingClientRect(); const s = W / r.width; const pr = e.pointerType === 'pen' ? Math.round((e.pressure || .5) * 100) : 50; return [Math.round((e.clientX - r.left) * s), Math.round((e.clientY - r.top) * s), pr]; };
   const myLayer = () => mode === 'T' ? 't' : 's';
   const myKey = () => (mode === 'T' ? 'mark:' : 'work:') + key;
-  function commit(ink){ const k = myKey(); const v = { ...(get(k) || {}), ink, at: Date.now() }; put(k, v); refreshItem(key); }
+  function commit(ink){ const k = myKey(); const v = { ...(get(k) || {}), ink, at: Date.now() }; put(k, v); refreshItem(key); renderSideSoft(); }
   function erase(x, y){
     const ink = layer(myLayer()); const keep = ink.filter(st => { for (let i = 0; i < st.p.length; i += 3) if (Math.hypot(st.p[i]-x, st.p[i+1]-y) < 18) return false; return true; });
     if (keep.length !== ink.length) { commit(keep); draw(); }
@@ -299,6 +306,10 @@ function progress(day){
   }
   return [done, total];
 }
+function trackProgress(t){
+  const keys = t.lines.map((_, i) => `work:L${t.id}-${i}`).concat((t.qs || []).map((_, i) => `work:L${t.id}q${i}`));
+  return [keys.filter(k => ((get(k) || {}).ink || []).length).length, keys.length];
+}
 function renderSide(){
   const side = $('#side');
   if (tab === 'hw') {
@@ -307,7 +318,13 @@ function renderSide(){
       return `<button class="day" data-day="${d.id}" aria-current="${d.id === dayId}"><div class="d">${esc(d.label)} · ${esc(d.date)}</div><div class="t">${esc(d.title)}</div><div class="cnt">Đã làm ${a}/${b} câu${submitted(d.id) ? ' · đã nộp' : ''}</div><div class="bar"><i style="width:${pc}%"></i></div></button>`;
     }).join('') + '<div class="soon">Ngày tiếp theo: chị sẽ thêm sau buổi học tới.</div><p class="status" id="saveState"></p>';
   } else {
-    side.innerHTML = '<div class="cap">Các bài nghe</div>' + LESSONS.map(l => `<div class="day"><div class="t ko">${esc(l.name)}</div>${l.tracks.map(t => `<a href="#${t.id}" class="cnt" style="display:block;color:var(--blue2);padding:4px 0">${esc(t.name)}</a>`).join('')}</div>`).join('') + '<p class="status" id="saveState"></p>';
+    side.innerHTML = '<div class="cap">Các bài nghe</div>' + LESSONS.map(l => {
+      const tr = l.tracks.map(t => [t, trackProgress(t)]); const full = tr.filter(([, [a, b]]) => b && a >= b).length;
+      return `<div class="day"><div class="t ko">${esc(l.name)}</div><div class="cnt">Xong ${full}/${tr.length} track</div>${tr.map(([t, [a, b]]) => {
+        const st = a >= b && b ? 'done' : a ? 'part' : 'none';
+        return `<a href="#${t.id}" class="trk ${st}"><span class="ic" aria-hidden="true">${st === 'done' ? '✓' : ''}</span><span class="nm">${esc(t.name)}</span><span class="fr">${st === 'done' ? 'Xong' : a + '/' + b + ' câu'}</span></a>`;
+      }).join('')}</div>`;
+    }).join('') + '<p class="status" id="saveState"></p>';
   }
   showStatus();
 }
@@ -497,6 +514,7 @@ function onRemote(keys){
   if (keys.some(k => k.startsWith('submit:') || k.startsWith('mark:'))) { render(); return; }
   keys.forEach(k => { const id = k.split(':')[1]; if (pads[id]) pads[id].draw(); refreshItem(id); });
   if (tab === 'hw') { const day = DAYS.find(d => d.id === dayId); day && updateScores(day); }
+  renderSideSoft();
 }
 
 /* ---------- Sự kiện ---------- */
@@ -558,7 +576,7 @@ function rerenderLine(k){
     const n = tmp.firstElementChild; el.replaceWith(n); mountPads(n);
   }
 }
-function renderSideSoft(){ if (tab === 'hw') renderSide(); }
+function renderSideSoft(){ renderSide(); }
 
 /* ---------- Tab, chế độ, PIN ---------- */
 function render(){
